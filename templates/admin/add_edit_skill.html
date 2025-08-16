@@ -1,0 +1,44 @@
+{% extends "base.html" %}
+{% block title %}{{ action }} Skill{% endblock %}
+
+{% block content %}
+<div class="container mt-5">
+    <h2 class="mb-4">{{ action }} Skill</h2>
+
+    <form method="POST">
+        {{ form.hidden_tag() }}
+
+        <div class="mb-3">
+            {{ form.title.label(class="form-label") }}
+            {{ form.title(class="form-control", placeholder="Enter Skill Group Title (e.g., Web Development)") }}
+            {% for error in form.title.errors %}
+            <div class="text-danger">{{ error }}</div>
+            {% endfor %}
+        </div>
+
+        <div class="mb-3">
+            {{ form.description.label(class="form-label") }}
+            {{ form.description(class="form-control", rows="2", placeholder="Short description about skill set") }}
+            {% for error in form.description.errors %}
+            <div class="text-danger">{{ error }}</div>
+            {% endfor %}
+        </div>
+
+        <div class="mb-3">
+            {{ form.skill_name.label(class="form-label") }}
+            {{ form.skill_name(class="form-control", placeholder="Skill Name (e.g., html, css, python)") }}
+            <div class="form-text">
+                This will auto-load an icon from Bootstrap Icons (e.g., <code>bi-filetype-python</code>)
+            </div>
+            {% for error in form.skill_name.errors %}
+            <div class="text-danger">{{ error }}</div>
+            {% endfor %}
+        </div>
+
+        <div class="d-flex justify-content-between">
+            <a href="{{ url_for('manage_skills') }}" class="btn btn-secondary">Back</a>
+            {{ form.submit(class="btn btn-success") }}
+        </div>
+    </form>
+</div>
+{% endblock %}

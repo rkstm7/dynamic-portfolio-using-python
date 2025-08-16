@@ -1,0 +1,96 @@
+{% extends "base.html" %}
+{% block title %}My Work{% endblock %}
+
+{% block content %}
+<div class="container my-5">
+  <!-- Heading -->
+  <div class="row">
+    <div class="col text-center">
+      <h2 class="fw-bold text-primary mb-2">My Work</h2>
+      <hr class="mx-auto" style="width: 100px; height: 3px; background-color: #0d6efd; border: none;">
+    </div>
+  </div>
+
+  <!-- Back Button -->
+  <div class="row">
+    <div class="col text-end">
+      <a href="{{ url_for('home') }}" class="btn btn-outline-secondary">
+        <i class="bi bi-arrow-left-circle me-1"></i> Back to Dashboard
+      </a>
+    </div>
+  </div>
+
+  {% for work in works %}
+  <div class="row align-items-center mb-5 g-4" data-aos="fade-up" data-aos-delay="{{ loop.index * 100 }}">
+
+    <!-- Left: Text -->
+    <div class="col-lg-7">
+      <h6 class="text-muted">{{ work.number }}. {{ work.title }}</h6>
+      <h3 class="fw-semibold">{{ work.name }}</h3>
+      <p class="mt-2">{{ work.description }}</p>
+
+      <p class="mb-2"><strong>Technologies:</strong></p>
+      <div class="mb-3">
+        {% for tech in work.technologies.split(',') %}
+        <span class="badge bg-secondary me-1 mb-1">{{ tech.strip() }}</span>
+        {% endfor %}
+      </div>
+
+      <div>
+        {% if work.website_link %}
+        <a href="{{ work.website_link }}" target="_blank" class="btn btn-outline-primary btn-sm me-2">Visit Website
+          ↗</a>
+        {% endif %}
+        {% if work.github_link %}
+        <a href="{{ work.github_link }}" target="_blank" class="btn btn-outline-dark btn-sm">GitHub ↗</a>
+        {% endif %}
+      </div>
+    </div>
+
+    <!-- Right: Image Carousel -->
+    <div class="col-lg-5">
+      {% if work.images|length > 1 %}
+      <div id="carouselWork{{ work.id }}" class="carousel slide shadow rounded" data-bs-ride="carousel"
+        data-bs-interval="2000">
+        <div class="carousel-inner rounded">
+          {% for img in work.images %}
+          <div class="carousel-item {% if loop.first %}active{% endif %}">
+            <img src="{{ url_for('static', filename='uploads/' ~ img) }}" class="d-block w-100 rounded"
+              style="height: 300px; object-fit: contain;" alt="Project Image">
+          </div>
+          {% endfor %}
+        </div>
+
+        <!-- Manual Controls -->
+        <button class="carousel-control-prev" type="button" data-bs-target="#carouselWork{{ work.id }}"
+          data-bs-slide="prev">
+          <span class="carousel-control-prev-icon bg-dark rounded-circle" aria-hidden="true"></span>
+          <span class="visually-hidden">Previous</span>
+        </button>
+        <button class="carousel-control-next" type="button" data-bs-target="#carouselWork{{ work.id }}"
+          data-bs-slide="next">
+          <span class="carousel-control-next-icon bg-dark rounded-circle" aria-hidden="true"></span>
+          <span class="visually-hidden">Next</span>
+        </button>
+      </div>
+      {% elif work.images %}
+      <img src="{{ url_for('static', filename='uploads/' ~ work.images[0]) }}" class="img-fluid rounded shadow"
+        style="max-height: 300px; object-fit: contain;" alt="Project Image">
+      {% else %}
+      <img src="{{ url_for('static', filename='images/default-project.png') }}" class="img-fluid rounded shadow"
+        style="max-height: 300px;" alt="Default Image">
+      {% endif %}
+    </div>
+  </div>
+  {% else %}
+  <p class="text-center text-muted">No projects to display right now.</p>
+  {% endfor %}
+</div>
+
+<!-- Animate on Scroll -->
+<link href="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.css" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.js"></script>
+<script>
+  AOS.init({ once: true });
+</script>
+{% endblock %}

@@ -1,0 +1,159 @@
+<nav id="mainNavbar" class="navbar navbar-expand-lg navbar-light bg-white shadow-sm border-bottom fixed-top">
+    <div class="container-fluid px-4 px-md-5">
+        <!-- Logo -->
+        <a class="navbar-brand d-flex align-items-center gap-2" href="/">
+            <img src="{{ url_for('static', filename='images/header-logo.png') }}" alt="Logo" width="50" height="50"
+                class="d-none d-md-block navbar-logo" />
+            <span class="fw-bold fs-5 text-nowrap"
+                style="letter-spacing: 2px; color: #283593; text-shadow: 1px 1px 4px #e3e3e3;">
+                Ro<span style="color:#1565c0;">T</span>ech <span style="color:#3949ab;">Portfolio</span>
+            </span>
+        </a>
+
+        <!-- Mobile Toggle -->
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav"
+            aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <!-- Nav Links -->
+        <div class="collapse navbar-collapse" id="navbarNav">
+            <ul class="navbar-nav ms-auto align-items-center gap-2">
+                <li class="nav-item">
+                    <a class="nav-link fw-semibold text-success" href="/">
+                        <i class="fas fa-home me-1"></i>Profile
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link fw-semibold text-primary" href="/resume">
+                        <i class="fas fa-file-alt me-1"></i>Resume
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link fw-semibold text-primary" href="/service">
+                        <i class="fas fa-handshake me-1"></i>Services
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link fw-semibold text-primary" href="/work">
+                        <i class="fas fa-briefcase me-1"></i>Work
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link fw-semibold text-primary" href="/achievements">
+                        <i class="fas fa-award me-1"></i>Achievement
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link fw-semibold text-success" href="{{ url_for('blog') }}">
+                        <i class="bi bi-journal-richtext me-2"></i>Blogging
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link fw-semibold text-primary" href="/contact">
+                        <i class="fas fa-envelope me-1"></i>Help
+                    </a>
+                </li>
+
+                <!-- Admin Dropdown -->
+                <li class="nav-item dropdown">
+                    <a class="nav-link dropdown-toggle fw-semibold text-primary" href="#" id="adminDropdown"
+                        role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                        <i class="fa-solid fa-user-shield me-1"></i> Admin
+                    </a>
+                    <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="adminDropdown">
+                        <li>
+                            <a class="dropdown-item fw-semibold" href="{{ url_for('login') }}">
+                                <i class="fa-solid fa-right-to-bracket me-1"></i> Login
+                            </a>
+                        </li>
+                        <li>
+                            <a class="dropdown-item fw-semibold" href="{{ url_for('register') }}">
+                                <i class="fa-solid fa-user-plus me-1"></i> Register
+                            </a>
+                        </li>
+                    </ul>
+                </li>
+            </ul>
+        </div>
+    </div>
+</nav>
+
+<!-- Styles -->
+<style>
+    #mainNavbar {
+        transition: all 0.3s ease-in-out;
+        z-index: 1050;
+        position: fixed;
+        top: 0;
+        width: 100%;
+    }
+
+    /* Shrink + center behavior */
+    #mainNavbar.shrink {
+        width: max-content;
+        left: 50%;
+        transform: translateX(-50%);
+        top: 10px;
+        border-radius: 40px;
+        background-color: #ffffffcc;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+        padding: 0.3rem 1.5rem;
+    }
+
+    #mainNavbar.shrink .navbar-brand {
+        display: none;
+    }
+
+    #mainNavbar.shrink .navbar-nav {
+        flex-direction: row;
+    }
+
+    #mainNavbar.shrink .nav-link {
+        font-size: 0.9rem;
+        padding: 0.3rem 0.6rem;
+    }
+
+    @media (min-width: 992px) {
+        .navbar .dropdown:hover .dropdown-menu {
+            display: block;
+            margin-top: 0;
+        }
+    }
+
+    .navbar-nav .nav-link {
+        white-space: nowrap;
+        font-size: 1rem;
+        transition: color 0.2s ease;
+    }
+
+    .navbar-nav .nav-link:hover {
+        color: #0d47a1 !important;
+    }
+
+    .navbar-brand img {
+        transition: all 0.3s ease-in-out;
+        border-radius: 8px;
+    }
+
+    @media (max-width: 576px) {
+        .navbar-brand span {
+            font-size: 1rem;
+        }
+    }
+</style>
+
+<!-- Scroll Shrink Navbar Script -->
+<script>
+    const navbar = document.getElementById("mainNavbar");
+
+    window.addEventListener("scroll", function () {
+        const scrollY = window.scrollY;
+
+        if (scrollY > 100) {
+            navbar.classList.add("shrink");
+        } else {
+            navbar.classList.remove("shrink");
+        }
+    });
+</script>

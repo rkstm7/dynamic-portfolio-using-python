@@ -1,0 +1,227 @@
+<!-- Top Navbar (toggle always visible) -->
+<nav class="navbar navbar-light bg-white shadow-sm fixed-top w-100">
+    <div class="container-fluid d-flex justify-content-between align-items-center px-3">
+
+        <!-- Left Section: Toggle + Brand -->
+        <div class="d-flex align-items-center gap-3 brand-container transition" id="navbarBrandContainer">
+            <!-- Toggle button (left) -->
+            <div id="sidebarToggleContainer">
+                <button class="btn btn-outline-primary" id="sidebarToggle">
+                    <i class="fas fa-bars"></i>
+                </button>
+            </div>
+
+            <!-- Brand: Logo + Text -->
+            <a class="navbar-brand fw-bold d-flex flex-column align-items-center mb-0"
+                href="{{ url_for('dashboard') }}">
+                <img src="{{ url_for('static', filename='images/adminpanellogo.svg') }}" width="40" height="40"
+                    alt="Logo" class="mx-auto d-block">
+                <span class="mt-1 text-start" style="font-size: 1.68rem;">
+                    Admin <span style="color:#1565c0;">Panel</span>
+                </span>
+            </a>
+        </div>
+
+        <!-- Right side Logout button -->
+        <a href="{{ url_for('logout') }}" class="btn btn-outline-danger btn-sm">
+            <i class="bi bi-box-arrow-right me-1"></i> Logout
+        </a>
+    </div>
+</nav>
+
+<!-- Sidebar -->
+<div id="adminSidebar" class="sidebar bg-light border-end vh-100 shadow-sm d-flex flex-column justify-content-between">
+
+    <!--Top Section: Logo + Nav Links -->
+    <div>
+        <!-- Logo + Close Button -->
+        <div class="position-relative p-3 border-bottom">
+            <!-- Close Button Top-Right -->
+            <button class="btn btn-sm position-absolute top-0 end-0 m-2 px-3 py-2" id="sidebarCloseBtn">
+                <i class="fas fa-times text-danger fa-lg"></i>
+            </button>
+
+            <!-- Logo and Text Centered Vertically -->
+            <div class="d-flex flex-column align-items-center">
+                <img src="{{ url_for('static', filename='images/header-logo.png') }}" width="40" height="40"
+                    alt="Logo" />
+                <strong class="text-dark mt-2 text-center" style="font-size: 1.25rem;">
+                    Ro<span style="color:#1565c0;">T</span>ech Portfolio
+                </strong>
+            </div>
+        </div>
+
+        <!-- Nav Links -->
+        <ul class="nav flex-column px-3 py-4 mb-0">
+            <li class="nav-item my-1">
+                <a class="nav-link fw-bold" href="{{ url_for('dashboard') }}" style="color: #d2691e;">
+                    <i class="bi bi-speedometer2 me-2"></i> Dashboard
+                </a>
+            </li>
+            <li class="nav-item my-1">
+                <a class="nav-link fw-bold" href="{{ url_for('manage_home') }}" style="color: #1565c0;">
+                    <i class="bi bi-person-lines-fill me-2"></i> Manage Profile
+                </a>
+            </li>
+            <li class="nav-item my-1">
+                <a class="nav-link fw-bold" href="{{ url_for('manage_resume') }}" style="color: #1565c0;">
+                    <i class="bi bi-file-earmark-person-fill me-2"></i> Manage Resume
+                </a>
+            </li>
+            <li class="nav-item my-1">
+                <a class="nav-link fw-bold" href="{{ url_for('manage_services') }}" style="color: #1565c0;">
+                    <i class="bi bi-gear-fill me-2"></i> Manage Services
+                </a>
+            </li>
+            <li class="nav-item my-1">
+                <a class="nav-link fw-bold" href="{{ url_for('manage_work') }}" style="color: #1565c0;">
+                    <i class="bi bi-kanban-fill me-2"></i> Manage Work
+                </a>
+            </li>
+            <li class="nav-item my-1">
+                <a class="nav-link fw-bold" href="{{ url_for('manage_achievement') }}" style="color: #1565c0;">
+                    <i class="bi bi-trophy-fill me-2"></i> Manage Achievement
+                </a>
+            </li>
+            <li class="nav-item my-1">
+                <a class="nav-link fw-bold" href="{{ url_for('manage_blog') }}" style="color: #1565c0;">
+                    <i class="bi bi-journal-richtext me-2"></i> Manage Blog Page
+                </a>
+            </li>
+            <li class="nav-item my-1">
+                <a class="nav-link fw-bold" href="{{ url_for('manage_contact') }}" style="color: #1565c0;">
+                    <i class="bi bi-headset me-2"></i> Manage Help
+                </a>
+            </li>
+            <li class="nav-item my-1">
+                <a class="nav-link fw-bold" href="{{ url_for('admin_purpose_section') }}" style="color: #1565c0;">
+                    <i class="bi bi-headset me-2"></i> Manage Purpose
+                </a>
+            </li>
+            <li class="nav-item my-1">
+                <a class="nav-link fw-bold" href="{{ url_for('manage_albums') }}" style="color: #1565c0;">
+                    <i class="bi bi-headset me-2"></i> Manage Album
+                </a>
+            </li>
+        </ul>
+    </div>
+
+    <!-- Bottom Logout -->
+    <div class="border-top px-3 py-4">
+        <a class="nav-link fw-bold text-danger" href="{{ url_for('logout') }}">
+            <i class="bi bi-box-arrow-right me-2"></i> Logout
+        </a>
+    </div>
+</div>
+
+<!-- ========== CSS ========== -->
+<style>
+    .sidebar {
+        width: 260px;
+        position: fixed;
+        top: 0;
+        left: 0;
+        height: 100vh;
+        background: #fff;
+        transform: translateX(-100%);
+        transition: transform .3s ease;
+        z-index: 1051;
+    }
+
+    .sidebar.active {
+        transform: translateX(0);
+    }
+
+    body.sidebar-open {
+        overflow: hidden;
+    }
+
+    body.sidebar-open .content-wrapper {
+        margin-left: 260px;
+        transition: margin-left .3s ease;
+    }
+
+    .sidebar-close-btn {
+        width: 30px;
+        height: 30px;
+        background-color: #f8f9fa;
+        border: 1px solid #ccc;
+        border-radius: 50%;
+        padding: 4px;
+        transition: all 0.2s ease-in-out;
+    }
+
+    .sidebar-close-btn:hover {
+        background-color: #f37a7a;
+        transform: scale(1.1);
+        box-shadow: 0 0 4px rgba(0, 0, 0, 0.1);
+    }
+
+    .sidebar-close-btn:active {
+        background-color: #bbdefb;
+        transform: scale(0.95);
+    }
+
+    body {
+        padding-top: 70px;
+    }
+
+    @media (max-width: 576px) {
+        .navbar-brand span {
+            font-size: 1rem;
+        }
+
+        .navbar-brand img {
+            width: 36px;
+            height: 36px;
+        }
+    }
+
+    /* Hide toggle when sidebar is open */
+    body.sidebar-open #sidebarToggleContainer {
+        display: none;
+    }
+
+    /* Shift brand when sidebar opens */
+    .brand-container {
+        transition: margin-left 0.3s ease;
+    }
+
+    body.sidebar-open .brand-container {
+        margin-left: 260px;
+    }
+
+    @media (max-width: 768px) {
+        body.sidebar-open .brand-container {
+            margin-left: 0;
+        }
+    }
+</style>
+
+<!-- ========== Script ========== -->
+<script>
+    const sidebar = document.getElementById('adminSidebar');
+    const openBtn = document.getElementById('sidebarToggle');
+    const closeBtn = document.getElementById('sidebarCloseBtn');
+
+    const openSidebar = () => {
+        sidebar.classList.add('active');
+        document.body.classList.add('sidebar-open');
+    };
+
+    const closeSidebar = () => {
+        sidebar.classList.remove('active');
+        document.body.classList.remove('sidebar-open');
+    };
+
+    if (openBtn) {
+        openBtn.addEventListener('click', openSidebar);
+        openBtn.addEventListener('mouseenter', openSidebar);
+    }
+
+    sidebar.addEventListener('mouseleave', closeSidebar);
+
+    if (closeBtn) {
+        closeBtn.addEventListener('click', closeSidebar);
+    }
+</script>

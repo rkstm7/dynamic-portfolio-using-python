@@ -1,0 +1,122 @@
+{% extends "base.html" %}
+{% block title %}Manage About Me{% endblock %}
+
+{% block content %}
+<div class="container mt-5">
+
+    <!-- Back Button -->
+    <div class="mb-4">
+        <a href="{{ url_for('manage_resume') }}" class="btn btn-outline-secondary">
+            <i class="bi bi-arrow-left-circle"></i> Back to Resume
+        </a>
+    </div>
+
+    <!-- Page Heading -->
+    <h2 class="fw-bold text-primary mb-4 text-center">Manage About Me</h2>
+
+    <!-- Flash Messages -->
+    {% with messages = get_flashed_messages(with_categories=true) %}
+    {% if messages %}
+    {% for category, message in messages %}
+    <div class="alert alert-{{ category }} alert-dismissible fade show" role="alert">
+        {{ message }}
+        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+    </div>
+    {% endfor %}
+    {% endif %}
+    {% endwith %}
+
+    <!-- Form -->
+    <form method="POST" class="shadow-sm p-4 border rounded bg-light">
+        {{ form.hidden_tag() }}
+
+        <div class="mb-3">
+            {{ form.title.label(class="form-label") }}
+            {{ form.title(class="form-control", placeholder="Section Title (e.g. About Me)") }}
+            {% for error in form.title.errors %}
+            <div class="text-danger">{{ error }}</div>
+            {% endfor %}
+        </div>
+
+        <div class="mb-3">
+            {{ form.description.label(class="form-label") }}
+            {{ form.description(class="form-control", rows="2", placeholder="Short description") }}
+            {% for error in form.description.errors %}
+            <div class="text-danger">{{ error }}</div>
+            {% endfor %}
+        </div>
+
+        <div class="row">
+            <div class="col-md-6 mb-3">
+                {{ form.name.label(class="form-label") }}
+                {{ form.name(class="form-control", placeholder="Your Name") }}
+                {% for error in form.name.errors %}
+                <div class="text-danger">{{ error }}</div>
+                {% endfor %}
+            </div>
+            <div class="col-md-6 mb-3">
+                {{ form.total_experience.label(class="form-label") }}
+                {{ form.total_experience(class="form-control", placeholder="e.g. 3+ Years") }}
+                {% for error in form.total_experience.errors %}
+                <div class="text-danger">{{ error }}</div>
+                {% endfor %}
+            </div>
+        </div>
+
+        <div class="row">
+            <div class="col-md-6 mb-3">
+                {{ form.email.label(class="form-label") }}
+                {{ form.email(class="form-control", placeholder="Email Address") }}
+                {% for error in form.email.errors %}
+                <div class="text-danger">{{ error }}</div>
+                {% endfor %}
+            </div>
+            <div class="col-md-6 mb-3">
+                {{ form.mobile.label(class="form-label") }}
+                {{ form.mobile(class="form-control", placeholder="Mobile Number") }}
+                {% for error in form.mobile.errors %}
+                <div class="text-danger">{{ error }}</div>
+                {% endfor %}
+            </div>
+        </div>
+
+        <div class="row">
+            <div class="col-md-6 mb-3">
+                {{ form.nationality.label(class="form-label") }}
+                {{ form.nationality(class="form-control", placeholder="Nationality") }}
+                {% for error in form.nationality.errors %}
+                <div class="text-danger">{{ error }}</div>
+                {% endfor %}
+            </div>
+            <div class="col-md-6 mb-3">
+                {{ form.freelance.label(class="form-label") }}
+                {{ form.freelance(class="form-control", placeholder="Yes / No") }}
+                {% for error in form.freelance.errors %}
+                <div class="text-danger">{{ error }}</div>
+                {% endfor %}
+            </div>
+        </div>
+
+        <div class="row">
+            <div class="col-md-6 mb-3">
+                {{ form.language.label(class="form-label") }}
+                {{ form.language(class="form-control", placeholder="e.g. English, Hindi") }}
+                {% for error in form.language.errors %}
+                <div class="text-danger">{{ error }}</div>
+                {% endfor %}
+            </div>
+            <div class="col-md-6 mb-3">
+                {{ form.location.label(class="form-label") }}
+                {{ form.location(class="form-control", placeholder="Your City or Country") }}
+                {% for error in form.location.errors %}
+                <div class="text-danger">{{ error }}</div>
+                {% endfor %}
+            </div>
+        </div>
+
+        <div class="d-flex justify-content-end mt-3">
+            {{ form.submit(class="btn btn-success px-4") }}
+        </div>
+    </form>
+</div>
+{% endblock %}

@@ -1,0 +1,107 @@
+{% extends "base.html" %}
+{% block title %}Resume Management{% endblock %}
+
+{% block content %}
+<div class="container py-5" style="min-height: 100vh;">
+  <!-- Heading & Buttons -->
+  <div class="d-flex justify-content-between align-items-center mb-4">
+    <!-- Back Button (Left) -->
+    <a href="{{ url_for('dashboard') }}" class="btn btn-outline-secondary">
+      <i class="bi bi-arrow-left-circle"></i> Back
+    </a>
+
+  </div>
+  <div class="text-center mb-5">
+    <h2 class="fw-bold text-primary">Resume Management</h2>
+    <p class="text-muted">Easily manage all your resume sections from one place.</p>
+  </div>
+
+  <div class="row row-cols-1 row-cols-md-2 g-4 justify-content-center">
+
+    <!-- Experience -->
+    <div class="col">
+      <a href="{{ url_for('manage_experience') }}" class="text-decoration-none">
+        <div class="card h-100 shadow-sm border-start border-4 border-primary hover-shadow transition">
+          <div class="card-body d-flex align-items-center">
+            <div class="me-3">
+              <i class="bi bi-briefcase-fill fs-1 text-primary"></i>
+            </div>
+            <div>
+              <h5 class="card-title fw-bold text-dark mb-1">Manage Experience</h5>
+              <p class="card-text text-muted small mb-0">Add, edit, and delete your work history.</p>
+            </div>
+            <i class="bi bi-chevron-right ms-auto text-secondary fs-5"></i>
+          </div>
+        </div>
+      </a>
+    </div>
+
+    <!-- Education -->
+    <div class="col">
+      <a href="{{ url_for('manage_education') }}" class="text-decoration-none">
+        <div class="card h-100 shadow-sm border-start border-4 border-success hover-shadow transition">
+          <div class="card-body d-flex align-items-center">
+            <div class="me-3">
+              <i class="bi bi-mortarboard-fill fs-1 text-success"></i>
+            </div>
+            <div>
+              <h5 class="card-title fw-bold text-dark mb-1">Manage Education</h5>
+              <p class="card-text text-muted small mb-0">Update your academic background.</p>
+            </div>
+            <i class="bi bi-chevron-right ms-auto text-secondary fs-5"></i>
+          </div>
+        </div>
+      </a>
+    </div>
+
+    <!-- Skills -->
+    <div class="col">
+      <a href="{{ url_for('manage_skills') }}" class="text-decoration-none">
+        <div class="card h-100 shadow-sm border-start border-4 border-info hover-shadow transition">
+          <div class="card-body d-flex align-items-center">
+            <div class="me-3">
+              <i class="bi bi-stars fs-1 text-info"></i>
+            </div>
+            <div>
+              <h5 class="card-title fw-bold text-dark mb-1">Manage Skills</h5>
+              <p class="card-text text-muted small mb-0">Add and categorize your skills.</p>
+            </div>
+            <i class="bi bi-chevron-right ms-auto text-secondary fs-5"></i>
+          </div>
+        </div>
+      </a>
+    </div>
+
+    <!-- About Me -->
+    <div class="col">
+      <a href="{{ url_for('manage_about_me') }}" class="text-decoration-none">
+        <div class="card h-100 shadow-sm border-start border-4 border-dark hover-shadow transition">
+          <div class="card-body d-flex align-items-center">
+            <div class="me-3">
+              <i class="bi bi-person-lines-fill fs-1 text-dark"></i>
+            </div>
+            <div>
+              <h5 class="card-title fw-bold text-dark mb-1">Manage About Me</h5>
+              <p class="card-text text-muted small mb-0">Edit your personal profile & contact info.</p>
+            </div>
+            <i class="bi bi-chevron-right ms-auto text-secondary fs-5"></i>
+          </div>
+        </div>
+      </a>
+    </div>
+
+  </div>
+</div>
+
+<style>
+  .hover-shadow:hover {
+    transform: translateY(-3px);
+    transition: 0.3s ease-in-out;
+    box-shadow: 0 0.5rem 1rem rgba(0, 0, 0, 0.1);
+  }
+
+  .transition {
+    transition: all 0.3s ease;
+  }
+</style>
+{% endblock %}

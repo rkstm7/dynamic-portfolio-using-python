@@ -1,0 +1,83 @@
+{% extends "base.html" %}
+{% block title %}{{ action }} Experience{% endblock %}
+
+{% block content %}
+<div class="container mt-5">
+    <h2 class="mb-4 text-center text-primary fw-bold">{{ action }} Experience</h2>
+
+    <form method="POST">
+        {{ form.hidden_tag() }}
+
+        <div class="mb-3">
+            {{ form.title.label(class="form-label") }}
+            {{ form.title(class="form-control", placeholder="Enter Job Title") }}
+            {% for error in form.title.errors %}
+            <div class="text-danger">{{ error }}</div>
+            {% endfor %}
+        </div>
+
+        <div class="mb-3">
+            {{ form.description.label(class="form-label") }}
+            {{ form.description(class="form-control", rows="2", placeholder="Short Description") }}
+            {% for error in form.description.errors %}
+            <div class="text-danger">{{ error }}</div>
+            {% endfor %}
+        </div>
+
+        <div class="row">
+            <div class="col-md-6 mb-3">
+                {{ form.from_date.label(class="form-label") }}
+                {{ form.from_date(class="form-control", placeholder="mm/yyyy") }}
+                {% for error in form.from_date.errors %}
+                <div class="text-danger">{{ error }}</div>
+                {% endfor %}
+            </div>
+            <div class="col-md-6 mb-3">
+                {{ form.to_date.label(class="form-label") }}
+                {{ form.to_date(class="form-control", placeholder="mm/yyyy") }}
+                {% for error in form.to_date.errors %}
+                <div class="text-danger">{{ error }}</div>
+                {% endfor %}
+            </div>
+        </div>
+
+        <div class="mb-3">
+            {{ form.location.label(class="form-label") }}
+            {{ form.location(class="form-control", placeholder="Location") }}
+            {% for error in form.location.errors %}
+            <div class="text-danger">{{ error }}</div>
+            {% endfor %}
+        </div>
+
+        <div class="row">
+            <div class="col-md-6 mb-3">
+                {{ form.domain_name.label(class="form-label") }}
+                {{ form.domain_name(class="form-control", placeholder="Domain Name") }}
+                {% for error in form.domain_name.errors %}
+                <div class="text-danger">{{ error }}</div>
+                {% endfor %}
+            </div>
+            <div class="col-md-6 mb-3">
+                {{ form.company_name.label(class="form-label") }}
+                {{ form.company_name(class="form-control", placeholder="Company Name") }}
+                {% for error in form.company_name.errors %}
+                <div class="text-danger">{{ error }}</div>
+                {% endfor %}
+            </div>
+        </div>
+
+        <div class="mb-3">
+            {{ form.bio.label(class="form-label") }}
+            {{ form.bio(class="form-control", rows="3", placeholder="Detailed Bio about the role or achievements") }}
+            {% for error in form.bio.errors %}
+            <div class="text-danger">{{ error }}</div>
+            {% endfor %}
+        </div>
+
+        <div class="d-flex justify-content-between">
+            <a href="{{ url_for('manage_experience') }}" class="btn btn-secondary">Back</a>
+            {{ form.submit(class="btn btn-success") }}
+        </div>
+    </form>
+</div>
+{% endblock %}

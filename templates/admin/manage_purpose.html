@@ -1,0 +1,64 @@
+{% extends "base.html" %}
+{% block title %}Manage Purpose Section{% endblock %}
+
+{% block content %}
+<div class="container py-5">
+    <h2 class="fw-bold text-primary text-center mb-5">Purpose Management</h2>
+
+    <!-- Flash Messages -->
+    {% with messages = get_flashed_messages(with_categories=true) %}
+    {% if messages %}
+    {% for category, message in messages %}
+    <div class="alert alert-{{ category }} alert-dismissible fade show" role="alert">
+        {{ message }}
+        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+    </div>
+    {% endfor %}
+    {% endif %}
+    {% endwith %}
+
+    <!-- Form Start -->
+    <form method="POST" enctype="multipart/form-data">
+        {{ form.hidden_tag() }}
+
+        <!-- Heading -->
+        <div class="mb-4">
+            {{ form.heading.label(class="form-label fw-semibold") }}
+            {{ form.heading(class="form-control", value=purpose.heading) }}
+        </div>
+
+        <div class="row g-4">
+
+            <!-- Inspire -->
+            <div class="col-md-4 text-center">
+                <p class="fw-semibold mb-2">Inspire</p>
+                <img src="{{ url_for('static', filename='uploads/' ~ purpose.image_inspire) }}" alt="Inspire Image"
+                    class="img-fluid rounded shadow mb-2" style="max-height: 220px; object-fit: contain;">
+                {{ form.image_inspire(class="form-control mt-2") }}
+            </div>
+
+            <!-- Lead -->
+            <div class="col-md-4 text-center">
+                <p class="fw-semibold mb-2">Lead</p>
+                <img src="{{ url_for('static', filename='uploads/' ~ purpose.image_lead) }}" alt="Lead Image"
+                    class="img-fluid rounded shadow mb-2" style="max-height: 220px; object-fit: contain;">
+                {{ form.image_lead(class="form-control mt-2") }}
+            </div>
+
+            <!-- Impact -->
+            <div class="col-md-4 text-center">
+                <p class="fw-semibold mb-2">Impact</p>
+                <img src="{{ url_for('static', filename='uploads/' ~ purpose.image_impact) }}" alt="Impact Image"
+                    class="img-fluid rounded shadow mb-2" style="max-height: 220px; object-fit: contain;">
+                {{ form.image_impact(class="form-control mt-2") }}
+            </div>
+
+        </div>
+
+        <!-- Submit Button -->
+        <div class="text-center mt-5">
+            {{ form.submit(class="btn btn-primary px-5") }}
+        </div>
+    </form>
+</div>
+{% endblock %}

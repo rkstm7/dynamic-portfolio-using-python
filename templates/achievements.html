@@ -1,0 +1,93 @@
+{% extends "base.html" %}
+{% block title %}Achievements{% endblock %}
+
+{% block content %}
+<div class="container py-5">
+    <!-- Heading -->
+    <div class="row">
+        <div class="col text-center">
+            <h2 class="fw-bold text-primary mb-2">My Achievements/Certifications</h2>
+            <hr class="mx-auto" style="width: 100px; height: 3px; background-color: #0d6efd; border: none;">
+        </div>
+    </div>
+
+    <!-- Back Button -->
+    <div class="row mb-4">
+        <div class="col text-start">
+            <a href="{{ url_for('home') }}" class="btn btn-outline-secondary">
+                <i class="bi bi-arrow-left-circle me-1"></i> Back to Dashboard
+            </a>
+        </div>
+    </div>
+
+    {% for ach in achievements %}
+    <div class="row align-items-center g-4 mb-5">
+
+        <!-- Left: Info -->
+        <div class="col-lg-7" data-aos="fade-right" data-aos-delay="{{ loop.index * 100 }}">
+            <h5 class="text-muted mb-1">{{ ach.number }}. {{ ach.title }}</h5>
+            <h3 class="fw-semibold mb-3">{{ ach.name }}</h3>
+            <p>{{ ach.description }}</p>
+
+            {% if ach.link %}
+            <a href="{{ ach.link }}" target="_blank"
+                class="btn btn-outline-primary btn-sm d-inline-flex align-items-center">
+                <i class="bi bi-award-fill me-1"></i> View More ↗
+            </a>
+            {% endif %}
+        </div>
+
+        <!-- Right: Image Carousel -->
+        <div class="col-lg-5 text-center" data-aos="fade-left" data-aos-delay="{{ loop.index * 100 }}">
+            {% if ach.images %}
+            {% set images = ach.images.split(',') %}
+            <div id="carouselAch{{ loop.index }}" class="carousel slide shadow rounded" data-bs-ride="carousel"
+                data-bs-interval="2000">
+                <div class="carousel-inner">
+                    {% for img in images %}
+                    <div class="carousel-item {% if loop.first %}active{% endif %}">
+                        <img src="{{ url_for('static', filename='uploads/' ~ img) }}" class="d-block w-100 rounded"
+                            alt="Achievement Image" style="height: 300px; object-fit: contain;">
+                    </div>
+                    {% endfor %}
+                </div>
+
+                {% if images|length > 1 %}
+                <!-- Left Control -->
+                <button class="carousel-control-prev" type="button" data-bs-target="#carouselAch{{ loop.index }}"
+                    data-bs-slide="prev">
+                    <span class="carousel-control-prev-icon custom-carousel-icon" aria-hidden="true"></span>
+                </button>
+                <!-- Right Control -->
+                <button class="carousel-control-next" type="button" data-bs-target="#carouselAch{{ loop.index }}"
+                    data-bs-slide="next">
+                    <span class="carousel-control-next-icon custom-carousel-icon" aria-hidden="true"></span>
+                </button>
+                {% endif %}
+            </div>
+            {% else %}
+            <img src="{{ url_for('static', filename='images/default-medal.png') }}" class="img-fluid rounded shadow"
+                alt="No Image" style="height: 300px; object-fit: contain;">
+            {% endif %}
+        </div>
+
+    </div>
+    {% else %}
+    <p class="text-center text-muted">No achievements available yet.</p>
+    {% endfor %}
+</div>
+
+<!-- Custom Carousel Button Style -->
+<style>
+    .custom-carousel-icon {
+        background-color: rgba(255, 255, 255, 0.85);
+        border-radius: 50%;
+        padding: 10px;
+        width: 40px;
+        height: 40px;
+        box-shadow: 0 2px 6px rgba(0, 0, 0, 0.3);
+        filter: invert(1);
+        /* make arrow icon dark */
+    }
+</style>
+{% endblock %}

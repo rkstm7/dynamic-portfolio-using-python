@@ -1,0 +1,290 @@
+{% extends "base.html" %} {% block title %}Admin Dashboard{% endblock %} {%
+block content %}
+<div class="container py-5">
+  <div class="text-center mb-5">
+    <h2 class="fw-bold text-gradient"
+      style="background: linear-gradient(90deg, #000000 40%, #6610f2 100%); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent;">
+      Welcome, {{ session['admin'] }}!
+    </h2>
+    <p class="lead text-muted fst-italic" style="letter-spacing: 0.5px;">
+      Manage your portfolio content below
+    </p>
+    <hr class="mx-auto" style="width: 80px; border-top: 3px solid #0d6efd; opacity: 0.7;">
+  </div>
+
+  <!--Flash Messages -->
+  {% with messages = get_flashed_messages(with_categories=true) %}
+  {% if messages %}
+  {% for category, message in messages %}
+  <div class="alert alert-{{ category }} alert-dismissible fade show text-center" role="alert">
+    {{ message }}
+    <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+  </div>
+  {% endfor %}
+  {% endif %}
+  {% endwith %}
+
+  <div class="container mt-4 mb-4">
+    <!-- Heading -->
+    <div class="row">
+      <div class="col text-center">
+        <h2 class="fw-bold text-primary mb-2">Quick Response</h2>
+        <hr class="mx-auto" style="width: 100px; height: 3px; background-color: #0d6efd; border: none;">
+      </div>
+    </div>
+    <div class="row row-cols-1 row-cols-md-2 g-4 justify-content-center">
+      <!-- Home Card -->
+      <div class="col">
+        <a href="{{ url_for('manage_home') }}" class="text-decoration-none">
+          <div class="card shadow-sm border-0 h-100 hover-shadow transition position-relative services-card">
+            <div class="card-body text-center">
+              <span class="position-absolute top-0 start-0 m-2 badge rounded-pill bg-primary text-light px-3 py-2"
+                style="font-size: 0.9rem;">
+                <i class="bi bi-house-fill me-1"></i> Home
+              </span>
+              <i class="bi bi-tools fs-1 text-primary"></i>
+              <h5 class="card-title mt-3 fw-bold text-primary">Manage Home</h5>
+              <p class="card-text text-muted">
+                You Can Manage Home.
+              </p>
+            </div>
+          </div>
+        </a>
+      </div>
+
+      <!-- Services Card -->
+      <div class="col">
+        <a href="{{ url_for('manage_services') }}" class="text-decoration-none">
+          <div class="card shadow-sm border-0 h-100 hover-shadow transition position-relative services-card">
+            <div class="card-body text-center">
+              <span class="position-absolute top-0 end-0 m-2 badge rounded-pill bg-primary text-light px-3 py-2"
+                style="font-size: 0.9rem;">
+                <i class="bi bi-gear-fill me-1"></i> Services
+              </span>
+              <i class="bi bi-tools fs-1 text-primary"></i>
+              <h5 class="card-title mt-3 fw-bold text-primary">Manage Services</h5>
+              <p class="card-text text-muted">
+                Add, update or remove your offerings.
+              </p>
+            </div>
+          </div>
+        </a>
+      </div>
+      <style>
+        .services-card:hover {
+          background: linear-gradient(135deg, #e6f0ff 0%, #fff 100%);
+          transform: translateY(-4px) scale(1.03);
+          box-shadow: 0 8px 24px rgba(13, 110, 253, 0.15);
+          transition: all 0.3s cubic-bezier(.4, 2, .3, 1);
+        }
+      </style>
+
+      <!-- Resume Card -->
+      <div class="col">
+        <a href="{{ url_for('manage_resume') }}" class="text-decoration-none">
+          <div class="card shadow-sm border-0 h-100 hover-shadow transition position-relative resume-card">
+            <div class="card-body text-center">
+              <span class="position-absolute top-0 start-0 m-2 badge rounded-pill bg-success text-light px-3 py-2"
+                style="font-size: 0.9rem;;">
+                <i class="bi bi-award-fill me-1"></i> CV
+              </span>
+              <i class="bi bi-journal-text fs-1 text-success"></i>
+              <h5 class="card-title mt-3 fw-bold text-success">Manage Resume</h5>
+              <p class="card-text text-muted">
+                Control your educational and job background.
+              </p>
+            </div>
+          </div>
+        </a>
+      </div>
+      <style>
+        .resume-card:hover {
+          background: linear-gradient(135deg, #e6fff2 0%, #fff 100%);
+          transform: translateY(-4px) scale(1.03);
+          box-shadow: 0 8px 24px rgba(25, 135, 84, 0.15);
+          transition: all 0.3s cubic-bezier(.4, 2, .3, 1);
+        }
+      </style>
+
+      <!-- Work Card -->
+      <div class="col">
+        <a href="{{ url_for('manage_work') }}" class="text-decoration-none">
+          <div class="card shadow-sm border-0 h-100 hover-shadow transition position-relative work-card">
+            <div class="card-body text-center">
+              <span class="position-absolute top-0 end-0 m-2 badge rounded-pill bg-warning text-dark px-3 py-2"
+                style="font-size: 0.9rem;">
+                <i class="bi bi-star-fill me-1"></i> Featured
+              </span>
+              <i class="bi bi-kanban-fill fs-1 text-warning"></i>
+              <h5 class="card-title mt-3 fw-bold text-warning">Manage Work</h5>
+              <p class="card-text text-muted">Showcase your project portfolio.</p>
+            </div>
+          </div>
+        </a>
+      </div>
+      <style>
+        .work-card:hover {
+          background: linear-gradient(135deg, #fffbe6 0%, #fff 100%);
+          transform: translateY(-4px) scale(1.03);
+          box-shadow: 0 8px 24px rgba(255, 193, 7, 0.15);
+          transition: all 0.3s cubic-bezier(.4, 2, .3, 1);
+        }
+      </style>
+
+      <!-- Achievement Card -->
+      <div class="col">
+        <a href="{{ url_for('manage_achievement') }}" class="text-decoration-none">
+          <div class="card shadow-sm border-0 h-100 hover-shadow transition position-relative achievement-card">
+            <div class="card-body text-center">
+              <span class="position-absolute top-0 start-0 m-2 badge rounded-pill bg-info text-dark px-3 py-2"
+                style="font-size: 0.9rem;">
+                <i class="bi bi-trophy-fill me-1"></i> Win
+              </span>
+              <i class="bi bi-award-fill fs-1 text-info"></i>
+              <h5 class="card-title mt-3 fw-bold text-info">Manage Achievement</h5>
+              <p class="card-text text-muted">Highlight your accomplishments and awards.</p>
+            </div>
+          </div>
+        </a>
+      </div>
+      <style>
+        .achievement-card:hover {
+          background: linear-gradient(135deg, #e0f7ff 0%, #fff 100%);
+          transform: translateY(-4px) scale(1.03);
+          box-shadow: 0 8px 24px rgba(13, 202, 240, 0.15);
+          transition: all 0.3s cubic-bezier(.4, 2, .3, 1);
+        }
+      </style>
+
+      <!-- Blog Card -->
+      <div class="col">
+        <a href="{{ url_for('manage_blog') }}" class="text-decoration-none">
+          <div class="card shadow-sm border-0 h-100 hover-shadow transition position-relative blog-card">
+            <div class="card-body text-center">
+              <span class="position-absolute top-0 end-0 m-2 badge rounded-pill bg-secondary text-light px-3 py-2"
+                style="font-size: 0.9rem;">
+                <i class="bi bi-journal-richtext me-1"></i> Blog
+              </span>
+              <i class="bi bi-journal-text fs-1 text-secondary"></i>
+              <h5 class="card-title mt-3 fw-bold text-secondary">Manage Blog</h5>
+              <p class="card-text text-muted">Write and manage your blog posts.</p>
+            </div>
+          </div>
+        </a>
+      </div>
+      <style>
+        .blog-card:hover {
+          background: linear-gradient(135deg, #f3f3f3 0%, #fff 100%);
+          transform: translateY(-4px) scale(1.03);
+          box-shadow: 0 8px 24px rgba(108, 117, 125, 0.15);
+          transition: all 0.3s cubic-bezier(.4, 2, .3, 1);
+        }
+      </style>
+
+      <!-- Help / Contact Card -->
+      <div class="col">
+        <a href="{{ url_for('manage_contact') }}" class="text-decoration-none">
+          <div class="card shadow-sm border-0 h-100 hover-shadow transition position-relative contact-card">
+            <div class="card-body text-center">
+              <span class="position-absolute top-0 start-0 m-2 badge rounded-pill bg-dark text-light px-3 py-2"
+                style="font-size: 0.9rem;">
+                <i class="bi bi-headset me-1"></i> Help
+              </span>
+              <i class="bi bi-envelope-fill fs-1 text-dark"></i>
+              <h5 class="card-title mt-3 fw-bold text-dark">Manage Help</h5>
+              <p class="card-text text-muted">View and respond to contact messages.</p>
+            </div>
+          </div>
+        </a>
+      </div>
+      <style>
+        .contact-card:hover {
+          background: linear-gradient(135deg, #e6e6e6 0%, #fff 100%);
+          transform: translateY(-4px) scale(1.03);
+          box-shadow: 0 8px 24px rgba(33, 37, 41, 0.15);
+          transition: all 0.3s cubic-bezier(.4, 2, .3, 1);
+        }
+      </style>
+
+      <!-- Purpose Card -->
+      <div class="col">
+        <a href="{{ url_for('admin_purpose_section') }}" class="text-decoration-none">
+          <div class="card shadow-sm border-0 h-100 hover-shadow transition position-relative purpose-card">
+            <div class="card-body text-center">
+              <span class="position-absolute top-0 end-0 m-2 badge rounded-pill bg-primary text-light px-3 py-2"
+                style="font-size: 0.9rem;">
+                <i class="bi bi-bullseye me-1"></i> Purpose
+              </span>
+              <i class="bbi bi-lightbulb fs-1 text-primary"></i>
+              <h5 class="card-title mt-3 fw-bold text-primary">Manage Purpose</h5>
+              <p class="card-text text-muted">Define your goals or mission statement.</p>
+            </div>
+          </div>
+        </a>
+      </div>
+      <style>
+        .purpose-card:hover {
+          background: linear-gradient(135deg, #f0e6ff 0%, #fff 100%);
+          transform: translateY(-4px) scale(1.03);
+          box-shadow: 0 8px 24px rgba(102, 16, 242, 0.15);
+          transition: all 0.3s cubic-bezier(.4, 2, .3, 1);
+        }
+      </style>
+
+      <!-- Album Card -->
+      <div class="col">
+        <a href="{{ url_for('manage_albums') }}" class="text-decoration-none">
+          <div class="card shadow-sm border-0 h-100 hover-shadow transition position-relative album-card">
+            <div class="card-body text-center">
+              <span class="position-absolute top-0 start-0 m-2 badge rounded-pill bg-dark text-light px-3 py-2"
+                style="font-size: 0.9rem;">
+                <i class="bi bi-collection me-1"></i> Album/Gallery
+              </span>
+              <i class="bi bi-image fs-1 text-danger"></i>
+              <h5 class="card-title mt-3 fw-bold text-danger">Manage Album</h5>
+              <p class="card-text text-muted">Upload and organize photo galleries.</p>
+            </div>
+          </div>
+        </a>
+      </div>
+      <style>
+        .album-card:hover {
+          background: linear-gradient(135deg, #fff0f5 0%, #fff 100%);
+          transform: translateY(-4px) scale(1.03);
+          box-shadow: 0 8px 24px rgba(220, 53, 69, 0.15);
+          transition: all 0.3s cubic-bezier(.4, 2, .3, 1);
+        }
+      </style>
+
+
+      <!-- Logout Card -->
+      <div class="col">
+        <a href="{{ url_for('logout') }}" class="text-decoration-none">
+          <div class="card shadow-sm border-0 h-100 hover-shadow transition position-relative logout-card">
+            <div class="card-body text-center">
+              <span class="position-absolute top-0 end-0 m-2 badge rounded-pill bg-danger px-3 py-2"
+                style="font-size: 0.9rem;">
+                <i class="bi bi-shield-lock-fill me-1"></i> Secure
+              </span>
+              <i class="bi bi-box-arrow-right fs-1 text-danger"></i>
+              <h5 class="card-title mt-3 fw-bold text-danger">Logout</h5>
+              <p class="card-text text-muted">Exit the admin panel safely.</p>
+            </div>
+          </div>
+        </a>
+      </div>
+      <style>
+        .logout-card:hover {
+          background: linear-gradient(135deg, #ffeaea 0%, #fff 100%);
+          transform: translateY(-4px) scale(1.03);
+          box-shadow: 0 8px 24px rgba(220, 53, 69, 0.15);
+          transition: all 0.3s cubic-bezier(.4, 2, .3, 1);
+        }
+      </style>
+
+
+
+
+    </div>
+  </div>
+  {% endblock %}

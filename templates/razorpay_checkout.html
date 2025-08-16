@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+{% block title %}Pay via Razorpay{% endblock %}
+{% block content %}
+<div class="container py-5 text-center">
+    <h2 class="mb-4">Secure Payment via Razorpay</h2>
+    <script src="https://checkout.razorpay.com/v1/checkout.js" data-key="{{ key_id }}" data-amount="{{ order.amount }}"
+        data-currency="INR" data-order_id="{{ order.id }}" data-buttontext="Pay ₹2100" data-name="Portfolio Website"
+        data-description="Source Code + Docs + Setup" data-theme.color="#e48c18">
+        </script>
+</div>
+{% endblock %}

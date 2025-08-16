@@ -1,0 +1,67 @@
+{% extends "base.html" %}
+{% block title %}Manage Contact Messages{% endblock %}
+
+{% block content %}
+<div class="container py-5">
+    <!-- Page Heading -->
+    <div class="mb-4 text-center">
+        <h2 class="fw-bold text-primary">Manage Contact Messages</h2>
+        <p class="text-muted">View and delete contact form submissions below.</p>
+    </div>
+
+    <!-- Flash Messages -->
+    {% with messages = get_flashed_messages(with_categories=true) %}
+    {% if messages %}
+    {% for category, message in messages %}
+    <div class="alert alert-{{ category }} alert-dismissible fade show" role="alert">
+        {{ message }}
+        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+    </div>
+    {% endfor %}
+    {% endif %}
+    {% endwith %}
+
+    <!-- Contact Messages Table -->
+    {% if messages %}
+    <div class="table-responsive shadow-sm rounded">
+        <table class="table table-bordered table-hover align-middle mb-0">
+            <thead class="table-primary text-center">
+                <tr>
+                    <th>#</th>
+                    <th>Name</th>
+                    <th>Email</th>
+                    <th>Subject</th>
+                    <th>Message</th>
+                    <th>Submitted At</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for msg in messages %}
+                <tr>
+                    <td class="text-center">{{ loop.index }}</td>
+                    <td>{{ msg.name }}</td>
+                    <td>{{ msg.email }}</td>
+                    <td>{{ msg.subject }}</td>
+                    <td style="max-width: 300px; white-space: pre-wrap;">{{ msg.message }}</td>
+                    <td>{{ msg.submitted_at.strftime('%d-%m-%Y %I:%M %p') if msg.submitted_at else '' }}</td>
+                    <td class="text-center">
+                        <form method="POST" action="{{ url_for('delete_contact', message_id=msg.id) }}"
+                            style="display:inline-block;"
+                            onsubmit="return confirm('Are you sure you want to delete this message?');">
+                            <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                            <button type="submit" class="btn btn-sm btn-danger">
+                                <i class="bi bi-trash-fill"></i> Delete
+                            </button>
+                        </form>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+    {% else %}
+    <p class="text-muted text-center">No messages found.</p>
+    {% endif %}
+</div>
+{% endblock %}

@@ -1,0 +1,79 @@
+{% extends "base.html" %}
+{% block title %}Manage Skills{% endblock %}
+
+{% block content %}
+<div class="container mt-5">
+
+    <!-- Back Button -->
+    <div class="mb-4">
+        <a href="{{ url_for('manage_resume') }}" class="btn btn-outline-secondary">
+            <i class="bi bi-arrow-left-circle"></i> Back to Resume
+        </a>
+    </div>
+
+    <!-- Heading -->
+    <h2 class="fw-bold text-primary mb-4 text-center">Skills Management</h2>
+
+    <!-- Add Skill Button -->
+    <a href="{{ url_for('add_skill') }}" class="btn btn-primary mb-4">
+        <i class="bi bi-plus-circle"></i> Add Skill
+    </a>
+
+    <!-- Flash Messages -->
+    {% with messages = get_flashed_messages(with_categories=true) %}
+    {% if messages %}
+    {% for category, message in messages %}
+    <div class="alert alert-{{ category }} alert-dismissible fade show" role="alert">
+        {{ message }}
+        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+    </div>
+    {% endfor %}
+    {% endif %}
+    {% endwith %}
+
+    <!-- Skills Table -->
+    <div class="table-responsive shadow-sm border rounded">
+        <table class="table table-bordered align-middle mb-0">
+            <thead class="table-light">
+                <tr>
+                    <th>#</th>
+                    <th>Title</th>
+                    <th>Description</th>
+                    <th>Skill Name</th>
+                    <th>Icon</th>
+                    <th class="text-center">Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for skill in skills %}
+                <tr>
+                    <td>{{ loop.index }}</td>
+                    <td>{{ skill.title }}</td>
+                    <td>{{ skill.description[:50] }}{% if skill.description|length > 50 %}...{% endif %}</td>
+                    <td>{{ skill.skill_name }}</td>
+                    <td>
+                        <i class="bi bi-{{ skill.skill_name|lower }}"></i>
+                        <!-- fallback icon if needed -->
+                    </td>
+                    <td class="text-center">
+                        <a href="{{ url_for('edit_skill', skill_id=skill.id) }}" class="btn btn-sm btn-warning me-1">
+                            <i class="bi bi-pencil-square"></i>
+                        </a>
+                        <form action="{{ url_for('delete_skill', skill_id=skill.id) }}" method="POST"
+                            style="display:inline-block;" onsubmit="return confirm('Delete this skill?');">
+                            <button type="submit" class="btn btn-sm btn-danger">
+                                <i class="bi bi-trash3-fill"></i>
+                            </button>
+                        </form>
+                    </td>
+                </tr>
+                {% else %}
+                <tr>
+                    <td colspan="6" class="text-center text-muted">No skills added yet.</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+{% endblock %}

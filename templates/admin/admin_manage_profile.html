@@ -1,0 +1,151 @@
+{% extends "base.html" %}
+{% block title %}Manage Home{% endblock %}
+{% block content %}
+<div class="container py-5">
+    <!-- Heading & Buttons -->
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <!-- Back Button (Left) -->
+        <a href="{{ url_for('dashboard') }}" class="btn btn-outline-secondary">
+            <i class="bi bi-arrow-left-circle"></i> Back
+        </a>
+
+        <!-- Logout Button (Right) -->
+        <a href="{{ url_for('logout') }}" class="btn btn-outline-danger">
+            <i class="bi bi-box-arrow-right"></i> Logout
+        </a>
+    </div>
+    <h2 class="mb-4 text-primary fw-bold text-center">Profile Management</h2>
+
+    {% with messages = get_flashed_messages(with_categories=true) %}
+    {% if messages %}
+    {% for category, message in messages %}
+    <div class="alert alert-{{ category }} alert-dismissible fade show" role="alert">
+        {{ message }}
+        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+    </div>
+    {% endfor %}
+    {% endif %}
+    {% endwith %}
+
+    <!-- Update Home Content -->
+    <form method="POST" action="{{ url_for('manage_home') }}" enctype="multipart/form-data">
+        {{ form.hidden_tag() }}
+
+        <div class="mb-3">
+            {{ form.full_name.label(class="form-label") }}
+            {{ form.full_name(class="form-control") }}
+        </div>
+
+        <div class="mb-3 text-justify">
+            {{ form.bio.label(class="form-label") }}
+            {{ form.bio(class="form-control", rows=4) }}
+        </div>
+
+        <div class="mb-3">
+            {{ form.resume_file.label(class="form-label") }}
+            {{ form.resume_file(class="form-control", type="file") }}
+        </div>
+
+        <div class="mb-3">
+            {{ form.profile_image.label(class="form-label") }}
+            {{ form.profile_image(class="form-control", type="file") }}
+        </div>
+
+        <!-- Dynamic Fields -->
+        <div class="mb-3">
+            {{ form.experience_years.label(class="form-label") }}
+            {{ form.experience_years(class="form-control") }}
+        </div>
+
+        <div class="mb-3">
+            {{ form.projects_completed.label(class="form-label") }}
+            {{ form.projects_completed(class="form-control") }}
+        </div>
+
+        <div class="mb-3">
+            {{ form.technologies_mastered.label(class="form-label") }}
+            {{ form.technologies_mastered(class="form-control") }}
+        </div>
+
+        <div class="mb-3">
+            {{ form.hire_me_link.label(class="form-label") }}
+            {{ form.hire_me_link(class="form-control") }}
+        </div>
+
+        <!-- Social Links -->
+        <div class="mb-3">
+            {{ form.github_link.label(class="form-label") }}
+            {{ form.github_link(class="form-control") }}
+        </div>
+
+        <div class="mb-3">
+            {{ form.linkedin_link.label(class="form-label") }}
+            {{ form.linkedin_link(class="form-control") }}
+        </div>
+
+        <div class="mb-3">
+            {{ form.facebook_link.label(class="form-label") }}
+            {{ form.facebook_link(class="form-control") }}
+        </div>
+
+        <div class="mb-3">
+            {{ form.email_link.label(class="form-label") }}
+            {{ form.email_link(class="form-control") }}
+        </div>
+
+        {{ form.submit(class="btn btn-primary") }}
+    </form>
+
+    <hr class="my-5">
+
+    <!-- Role Management -->
+    <h3 class="mb-4 text-success">Manage Dynamic Roles</h3>
+
+    <!-- Add Role -->
+    <form method="POST" action="{{ url_for('add_role') }}">
+        {{ add_form.hidden_tag() }}
+        <div class="input-group mb-3">
+            {{ add_form.new_role(class="form-control", placeholder="Enter new role") }}
+            {{ add_form.submit(class="btn btn-success") }}
+        </div>
+    </form>
+
+    <!-- Existing Roles Table -->
+    <div class="table-responsive">
+        <table class="table table-bordered align-middle">
+            <thead class="table-light">
+                <tr>
+                    <th>ID</th>
+                    <th>Role Text</th>
+                    <th style="width: 160px;">Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for role, edit_form, delete_form in roles_forms %}
+                <tr>
+                    <td>{{ role.id }}</td>
+                    <td>
+                        <!-- Edit Role Form -->
+                        <form method="POST" action="{{ url_for('edit_role', role_id=role.id) }}" class="d-flex gap-2">
+                            {{ edit_form.hidden_tag() }}
+                            {{ edit_form.role_id(value=role.id, type="hidden") }}
+                            {{ edit_form.role_text(value=role.role_text, class="form-control") }}
+                            {{ edit_form.submit(class="btn btn-warning btn-sm") }}
+                        </form>
+                    </td>
+                    <td>
+                        <!-- Delete Role Form -->
+                        <form method="POST" action="{{ url_for('delete_role', role_id=role.id) }}"
+                            onsubmit="return confirm('Delete this role?')">
+                            {{ delete_form.hidden_tag() }}
+                            {{ delete_form.role_id(value=role.id, type="hidden") }}
+                            {{ delete_form.submit(class="btn btn-danger btn-sm") }}
+                        </form>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+{% endblock %}

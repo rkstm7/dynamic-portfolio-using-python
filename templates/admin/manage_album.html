@@ -1,0 +1,59 @@
+{% extends "base.html" %}
+{% block title %}Manage Album{% endblock %}
+
+{% block content %}
+<div class="container py-5">
+    <h2 class="fw-bold text-primary text-center mb-4">Manage Album</h2>
+
+    {% with messages = get_flashed_messages(with_categories=true) %}
+    {% for category, message in messages %}
+    <div class="alert alert-{{ category }} alert-dismissible fade show" role="alert">
+        {{ message }}
+        <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+    </div>
+    {% endfor %}
+    {% endwith %}
+
+    <form method="POST" enctype="multipart/form-data" class="row g-4">
+        {{ form.hidden_tag() }}
+
+        <!-- Header -->
+        <div class="col-12">
+            {{ form.header.label(class="form-label") }}
+            {{ form.header(class="form-control", placeholder="Enter album header") }}
+        </div>
+
+        <!-- Subheader -->
+        <div class="col-12">
+            {{ form.subheader.label(class="form-label") }}
+            {{ form.subheader(class="form-control", placeholder="Enter album subheader") }}
+        </div>
+
+        <!-- Image Upload -->
+        <div class="col-12">
+            {{ form.images.label(class="form-label") }}
+            {{ form.images(class="form-control", multiple=true) }}
+            <small class="text-muted">Upload 2–10 images (JPG, JPEG, PNG only)</small>
+        </div>
+
+        <!-- Existing Images (Update mode only) -->
+        {% if album_images %}
+        <div class="col-12">
+            <p class="fw-semibold">Existing Images:</p>
+            <div class="row g-3">
+                {% for img in album_images %}
+                <div class="col-md-3 col-sm-4 col-6">
+                    <img src="{{ url_for('static', filename='uploads/' ~ img) }}" class="img-thumbnail"
+                        alt="Album Image">
+                </div>
+                {% endfor %}
+            </div>
+        </div>
+        {% endif %}
+
+        <div class="col-12 text-center mt-4">
+            {{ form.submit(class="btn btn-primary px-5") }}
+        </div>
+    </form>
+</div>
+{% endblock %}

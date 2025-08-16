@@ -1,0 +1,233 @@
+{% extends "base.html" %}
+{% block title %}Manage Work / Projects{% endblock %}
+
+{% block content %}
+<div class="container py-5">
+
+  <!-- Header Title -->
+  <div class="mb-3">
+    <h2 class="fw-bold text-primary text-center">Work Management</h2>
+  </div>
+
+  <!-- Action Buttons Row -->
+  <div class="d-flex justify-content-between align-items-center mb-4">
+    <!-- Back Button -->
+    <a href="{{ url_for('dashboard') }}" class="btn btn-outline-secondary mb-2">
+      <i class="bi bi-arrow-left-circle me-1"></i> Back
+    </a>
+
+    <!-- Add Work Button -->
+    <button class="btn btn-success mb-2" data-bs-toggle="modal" data-bs-target="#addWorkModal">
+      <i class="bi bi-plus-circle me-1"></i> Add Work
+    </button>
+  </div>
+
+
+  <!-- Work table -->
+  <div class="card shadow border-0">
+    <div class="card-body table-responsive p-0">
+      <table class="table table-hover table-striped align-middle mb-0">
+        <thead class="table-light">
+          <tr class="text-center">
+            <th style="width:5%">#</th>
+            <th style="width:15%">Title</th>
+            <th style="width:12%">Name</th>
+            <th>Description</th>
+            <th style="width:15%">Tech</th>
+            <th style="width:10%">Links</th>
+            <th style="width:14%">Images</th>
+            <th style="width:12%">Actions</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for work in works %}
+          <tr>
+            <td class="text-center">{{ work.number }}</td>
+            <td>{{ work.title }}</td>
+            <td>{{ work.name }}</td>
+
+            <td style="max-width:280px;">
+              <span class="d-inline-block text-truncate" style="max-width:280px">
+                {{ work.description }}
+              </span>
+            </td>
+
+            <td>
+              {% for t in work.technologies.split(',') %}
+              <span class="badge bg-secondary mb-1">{{ t.strip() }}</span>
+              {% endfor %}
+            </td>
+
+            <td class="text-center">
+              {% if work.website_link %}
+              <a href="{{ work.website_link }}" target="_blank" class="text-decoration-none me-1">
+                <i class="bi bi-globe"></i>
+              </a>
+              {% endif %}
+              {% if work.github_link %}
+              <a href="{{ work.github_link }}" target="_blank" class="text-decoration-none">
+                <i class="bi bi-github"></i>
+              </a>
+              {% endif %}
+            </td>
+
+            <td>
+              <div class="d-flex flex-wrap gap-1">
+                {% for img in work.images %}
+                <img src="{{ url_for('static', filename='uploads/' ~ img) }}" class="img-thumbnail"
+                  style="height:48px;width:48px;object-fit:cover;" />
+                {% endfor %}
+              </div>
+            </td>
+
+            <!-- Action buttons -->
+            <td class="text-center">
+              <!-- EDIT button triggers modal, pass ?id=work.id in action -->
+              <button class="btn btn-warning btn-sm me-1" data-bs-toggle="modal"
+                data-bs-target="#editWorkModal{{ work.id }}">
+                <i class="bi bi-pencil-square"></i> Edit
+              </button>
+
+              <!-- DELETE -->
+              <form method="POST" action="{{ url_for('delete_work', id=work.id) }}" class="d-inline">
+                <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                <button type="submit" class="btn btn-danger btn-sm" onclick="return confirm('Delete this work?');">
+                  <i class="bi bi-trash"></i>
+                </button>
+              </form>
+            </td>
+          </tr>
+
+          <!-- EDIT MODAL -->
+          <div class="modal fade" id="editWorkModal{{ work.id }}" tabindex="-1">
+            <div class="modal-dialog modal-lg">
+              <div class="modal-content">
+                <form method="POST" action="{{ url_for('manage_work', id=work.id) }}" enctype="multipart/form-data"
+                  class="needs-validation" novalidate>
+                  <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+
+                  <div class="modal-header bg-warning-subtle">
+                    <h5 class="modal-title">Edit Work</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                  </div>
+
+                  <div class="modal-body">
+                    <div class="row g-3">
+                      <div class="col-md-2">
+                        <label class="form-label">Number</label>
+                        <input type="text" name="number" class="form-control" value="{{ work.number }}" required>
+                      </div>
+                      <div class="col-md-5">
+                        <label class="form-label">Title</label>
+                        <input type="text" name="title" class="form-control" value="{{ work.title }}" required>
+                      </div>
+                      <div class="col-md-5">
+                        <label class="form-label">Name</label>
+                        <input type="text" name="name" class="form-control" value="{{ work.name }}" required>
+                      </div>
+                      <div class="col-12">
+                        <label class="form-label">Description</label>
+                        <textarea name="description" rows="3" class="form-control"
+                          required>{{ work.description }}</textarea>
+                      </div>
+                      <div class="col-12">
+                        <label class="form-label">Technologies (comma‑separated)</label>
+                        <input type="text" name="technologies" class="form-control" value="{{ work.technologies }}"
+                          required>
+                      </div>
+                      <div class="col-md-6">
+                        <label class="form-label">Website Link</label>
+                        <input type="url" name="website_link" class="form-control" value="{{ work.website_link }}">
+                      </div>
+                      <div class="col-md-6">
+                        <label class="form-label">GitHub Link</label>
+                        <input type="url" name="github_link" class="form-control" value="{{ work.github_link }}">
+                      </div>
+                      <div class="col-12">
+                        <label class="form-label">Replace / Add Images (3‑10)</label>
+                        <input type="file" name="images" class="form-control" multiple>
+                        <small class="text-muted">Leave blank to keep existing.</small>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div class="modal-footer">
+                    <button class="btn btn-primary" type="submit">Update</button>
+                    <button class="btn btn-secondary" type="button" data-bs-dismiss="modal">Cancel</button>
+                  </div>
+                </form>
+              </div>
+            </div>
+          </div>
+          {% endfor %}
+
+          {% if works|length == 0 %}
+          <tr>
+            <td colspan="8" class="text-center py-4 text-muted">No work entries found.</td>
+          </tr>
+          {% endif %}
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+<!-- ADD MODAL -->
+<div class="modal fade" id="addWorkModal" tabindex="-1">
+  <div class="modal-dialog modal-lg">
+    <div class="modal-content">
+      <form method="POST" action="{{ url_for('manage_work') }}" enctype="multipart/form-data" class="needs-validation"
+        novalidate>
+        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+
+        <div class="modal-header bg-success-subtle">
+          <h5 class="modal-title">Add New Work</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+        </div>
+
+        <div class="modal-body">
+          <div class="row g-3">
+            <div class="col-md-2">
+              <label class="form-label">Number</label>
+              <input type="text" name="number" class="form-control" required>
+            </div>
+            <div class="col-md-5">
+              <label class="form-label">Title</label>
+              <input type="text" name="title" class="form-control" required>
+            </div>
+            <div class="col-md-5">
+              <label class="form-label">Name</label>
+              <input type="text" name="name" class="form-control" required>
+            </div>
+            <div class="col-12">
+              <label class="form-label">Description</label>
+              <textarea name="description" rows="3" class="form-control" required></textarea>
+            </div>
+            <div class="col-12">
+              <label class="form-label">Technologies (comma‑separated)</label>
+              <input type="text" name="technologies" class="form-control" required>
+            </div>
+            <div class="col-md-6">
+              <label class="form-label">Website Link</label>
+              <input type="url" name="website_link" class="form-control">
+            </div>
+            <div class="col-md-6">
+              <label class="form-label">GitHub Link</label>
+              <input type="url" name="github_link" class="form-control">
+            </div>
+            <div class="col-12">
+              <label class="form-label">Upload Images (3‑10)</label>
+              <input type="file" name="images" class="form-control" multiple required>
+            </div>
+          </div>
+        </div>
+
+        <div class="modal-footer">
+          <button class="btn btn-success" type="submit">Add</button>
+          <button class="btn btn-secondary" type="button" data-bs-dismiss="modal">Cancel</button>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>
+{% endblock %}

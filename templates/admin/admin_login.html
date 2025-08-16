@@ -1,0 +1,85 @@
+{% extends "base.html" %}
+{% block title %}Admin Login{% endblock %}
+
+{% block content %}
+<div class="container d-flex justify-content-center align-items-center py-5" style="min-height: 100vh;">
+  <div class="card shadow-lg p-4 px-4 w-100" style="max-width: 420px;">
+
+    <!-- Logo -->
+    <div class="text-center mb-4">
+      <img src="{{ url_for('static', filename='images/admin-logo.png') }}" alt="Admin Logo" style="max-height: 100px;">
+    </div>
+
+    <!-- Title -->
+    <h3 class="text-center text-primary fw-bold mb-4">Admin Login</h3>
+
+    <!-- Flash Messages -->
+    {% with messages = get_flashed_messages(with_categories=true) %}
+    {% if messages %}
+    {% for category, message in messages %}
+    <div class="alert alert-{{ category }} alert-dismissible fade show text-center" role="alert">
+      {{ message }}
+      <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+    </div>
+    {% endfor %}
+    {% endif %}
+    {% endwith %}
+
+    <!-- Login Form -->
+    <form method="POST" class="mb-3">
+      {{ form.hidden_tag() }}
+
+      <div class="mb-3">
+        {{ form.username.label(class="form-label fw-semibold") }}
+        {{ form.username(class="form-control", placeholder="Enter your username") }}
+      </div>
+
+      <div class="mb-3">
+        {{ form.password.label(class="form-label fw-semibold") }}
+        {{ form.password(class="form-control", placeholder="Enter your password") }}
+      </div>
+
+      <div class="d-grid mb-3">
+        <button type="submit" class="btn btn-primary fs-5">
+          {{ form.submit.label.text }}
+        </button>
+      </div>
+    </form>
+
+    <!-- Register / Forgot -->
+    <div class="text-center mb-3">
+      <p class="mb-1">
+        Don't have an account?
+        <a href="{{ url_for('register') }}" class="text-decoration-none">Register here</a>
+      </p>
+      <p class="mb-0">
+        <a href="{{ url_for('forgot_password') }}" class="text-decoration-none">Forgot password?</a>
+      </p>
+    </div>
+
+    <!-- Divider -->
+    <div class="text-center my-3">
+      <span class="text-muted">OR</span>
+    </div>
+
+    <!-- Gmail Login -->
+    <div class="text-center mb-2">
+      <a href="{{ url_for('google_login') }}" class="btn btn-danger w-100">
+        <i class="bi bi-google me-1"></i> Login with Gmail
+      </a>
+    </div>
+
+    <!-- Form Validation Errors -->
+    {% if form.errors %}
+    <div class="alert alert-danger mt-4 text-center">
+      {% for field, errors in form.errors.items() %}
+      {% for error in errors %}
+      <p class="mb-0"><strong>{{ field.capitalize() }}:</strong> {{ error }}</p>
+      {% endfor %}
+      {% endfor %}
+    </div>
+    {% endif %}
+
+  </div>
+</div>
+{% endblock %}

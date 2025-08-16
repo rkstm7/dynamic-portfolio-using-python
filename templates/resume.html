@@ -1,0 +1,225 @@
+{% extends "base.html" %}
+{% block title %}Resume{% endblock %}
+{% block content %}
+
+<!-- ===== Custom Styling ===== -->
+<style>
+  .section-title {
+    font-size: 2rem;
+    font-weight: 700;
+    border-left: 6px solid #0d6efd;
+    padding-left: 12px;
+    margin-bottom: 2rem;
+    color: #0d6efd;
+  }
+
+  .card {
+    border-radius: 1rem;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+  }
+
+  .card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 12px 24px rgba(0, 0, 0, 0.1);
+  }
+
+  .card-title {
+    font-size: 1.2rem;
+    font-weight: 600;
+  }
+
+  .card-text {
+    font-size: 1rem;
+    line-height: 1.7;
+    color: #444;
+    text-align: justify;
+  }
+
+  .badge {
+    font-size: 0.85rem;
+    padding: 0.45em 0.75em;
+    font-weight: 500;
+  }
+
+  .accordion-item {
+    border-radius: 0.75rem !important;
+    overflow: hidden;
+  }
+
+  .accordion-button:not(.collapsed) {
+    background-color: #e9f5ff;
+    color: #0d6efd;
+    font-weight: 600;
+  }
+
+  .resume-section {
+    padding: 60px 0;
+  }
+
+  .fade-in {
+    animation: fadeIn 0.7s ease-in-out;
+  }
+
+  @keyframes fadeIn {
+    0% {
+      opacity: 0;
+      transform: translateY(10px);
+    }
+
+    100% {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  hr {
+    border-top: 2px solid #dee2e6;
+  }
+</style>
+
+<!-- ===== Experience Section ===== -->
+<div class="container resume-section fade-in">
+
+  <!-- Heading -->
+  <div class="row">
+    <div class="col text-center">
+      <h2 class="fw-bold text-primary mb-2">My Resume</h2>
+      <hr class="mx-auto" style="width: 100px; height: 3px; background-color: #0d6efd; border: none;">
+    </div>
+  </div>
+
+  <!-- Back Button -->
+  <div class="row mb-5">
+    <div class="col text-start">
+      <a href="{{ url_for('home') }}" class="btn btn-outline-secondary">
+        <i class="bi bi-arrow-left-circle me-1"></i> Back to Dashboard
+      </a>
+    </div>
+  </div>
+  <h2 class="section-title"><i class="bi bi-briefcase-fill me-2"></i>Professional Experience</h2>
+
+  {% if experiences %}
+  <div class="accordion" id="experienceAccordion">
+    {% for exp in experiences %}
+    <div class="accordion-item mb-4 shadow-sm">
+      <h2 class="accordion-header">
+        <button class="accordion-button collapsed d-flex justify-content-between align-items-center" type="button"
+          data-bs-toggle="collapse" data-bs-target="#exp{{ loop.index }}" aria-expanded="false">
+          <span>{{ exp.title }}</span>
+          <i class="bi bi-chevron-down ms-2"></i>
+        </button>
+      </h2>
+      <div id="exp{{ loop.index }}" class="accordion-collapse collapse" data-bs-parent="#experienceAccordion">
+        <div class="accordion-body pt-3">
+          <p><strong>{{ exp.company_name }}</strong> | {{ exp.domain_name }} | {{ exp.location }}</p>
+          <p><strong>{{ exp.from_date }} – {{ exp.to_date }}</strong></p>
+          <p>{{ exp.description }}</p>
+          <p class="text-muted small">{{ exp.bio }}</p>
+        </div>
+      </div>
+    </div>
+    {% endfor %}
+  </div>
+  {% else %}
+  <p class="text-muted">No experience details available yet.</p>
+  {% endif %}
+</div>
+
+<hr>
+
+<!-- ===== Education Section ===== -->
+<div class="container resume-section fade-in">
+  <h2 class="section-title"><i class="bi bi-mortarboard-fill me-2"></i>Education History</h2>
+
+  {% if education_list %}
+  <div class="accordion" id="educationAccordion">
+    {% for edu in education_list %}
+    <div class="accordion-item mb-4 shadow-sm">
+      <h2 class="accordion-header">
+        <button class="accordion-button collapsed d-flex justify-content-between align-items-center" type="button"
+          data-bs-toggle="collapse" data-bs-target="#edu{{ loop.index }}" aria-expanded="false">
+          <span>{{ edu.title }}</span>
+          <i class="bi bi-chevron-down ms-2"></i>
+        </button>
+      </h2>
+      <div id="edu{{ loop.index }}" class="accordion-collapse collapse" data-bs-parent="#educationAccordion">
+        <div class="accordion-body pt-3">
+          <p><strong>{{ edu.institution_name }}</strong> | {{ edu.location }}</p>
+          <p><strong>{{ edu.from_date }} – {{ edu.to_date }}</strong></p>
+          <p>{{ edu.description }}</p>
+        </div>
+      </div>
+    </div>
+    {% endfor %}
+  </div>
+  {% else %}
+  <p class="text-muted">No education details available yet.</p>
+  {% endif %}
+</div>
+
+<hr>
+
+<!-- ===== Skills Section ===== -->
+<div class="container resume-section fade-in">
+  <h2 class="section-title"><i class="bi bi-tools me-2"></i>Key Skills</h2>
+
+  {% if skills %}
+  <div class="accordion" id="skillsAccordion">
+    <div class="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-4">
+      {% for skill in skills %}
+      <div class="col">
+        <div class="card h-100 shadow-sm border-start border-4 border-info">
+          <div class="card-body">
+            <h5 class="card-title text-info d-flex justify-content-between align-items-center">
+              <span><i class="bi bi-lightning-charge-fill me-2"></i>{{ skill.title }}</span>
+              <button class="btn btn-sm btn-outline-info rounded-circle px-2 py-0" type="button"
+                data-bs-toggle="collapse" data-bs-target="#collapseSkill{{ loop.index }}" aria-expanded="false"
+                aria-controls="collapseSkill{{ loop.index }}">
+                +
+              </button>
+            </h5>
+            <div class="collapse mt-3" id="collapseSkill{{ loop.index }}" data-bs-parent="#skillsAccordion">
+              <p class="card-text mb-2">{{ skill.description }}</p>
+              <span class="badge bg-secondary">{{ skill.skill_name }}</span>
+            </div>
+          </div>
+        </div>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+  {% else %}
+  <p class="text-muted">No skills available yet.</p>
+  {% endif %}
+</div>
+
+<hr>
+
+<!-- ===== About Me Section ===== -->
+<div class="container resume-section fade-in">
+  <h2 class="section-title"><i class="bi bi-person-circle me-2"></i>About Me</h2>
+
+  {% if about %}
+  <div class="card shadow-sm border-start border-4 border-primary">
+    <div class="card-body px-4 py-4">
+      <h5 class="card-title fw-bold mb-3">{{ about.title }}</h5>
+      <p class="card-text mb-4">{{ about.description }}</p>
+
+      <div class="row gy-3">
+        <div class="col-md-6"><strong>Name:</strong> {{ about.name }}</div>
+        <div class="col-md-6"><strong>Total Experience:</strong> {{ about.total_experience }}</div>
+        <div class="col-md-6"><strong>Email:</strong> {{ about.email }}</div>
+        <div class="col-md-6"><strong>Mobile:</strong> {{ about.mobile }}</div>
+        <div class="col-md-6"><strong>Nationality:</strong> {{ about.nationality }}</div>
+        <div class="col-md-6"><strong>Freelance:</strong> {{ about.freelance }}</div>
+        <div class="col-md-6"><strong>Language:</strong> {{ about.language }}</div>
+        <div class="col-md-6"><strong>Location:</strong> {{ about.location }}</div>
+      </div>
+    </div>
+  </div>
+  {% else %}
+  <p class="text-muted">About Me details not available yet.</p>
+  {% endif %}
+</div>
+
+{% endblock %}

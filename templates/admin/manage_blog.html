@@ -1,0 +1,121 @@
+{% extends "base.html" %}
+{% block title %}Manage Blogs{% endblock %}
+
+{% block content %}
+<div class="container py-5">
+
+    <!-- Header -->
+    <div class="d-flex justify-content-between align-items-center mb-4 flex-wrap">
+        <h2 class="text-primary fw-bold mb-3 mb-md-0">Manage Blog Posts</h2>
+        <button class="btn btn-success mb-3" data-bs-toggle="modal" data-bs-target="#addBlogModal">
+            <i class="bi bi-plus-circle me-1"></i> Add Blog
+        </button>
+    </div>
+
+    <!-- Flash -->
+    {% with messages = get_flashed_messages(with_categories=true) %}
+    {% if messages %}
+    {% for cat,msg in messages %}
+    <div class="alert alert-{{ cat }} alert-dismissible fade show" role="alert">
+        {{ msg }} <button class="btn-close" data-bs-dismiss="alert"></button>
+    </div>
+    {% endfor %}
+    {% endif %}
+    {% endwith %}
+
+    <!-- Blog table -->
+    {% if blogs %}
+    <div class="table-responsive">
+        <table class="table table-hover align-middle shadow-sm">
+            <thead class="table-primary">
+                <tr>
+                    <th>#</th>
+                    <th>Title</th>
+                    <th>Date</th>
+                    <th style="width:160px;">Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for blog in blogs %}
+                <tr>
+                    <td>{{ loop.index }}</td>
+                    <td>{{ blog.title }}</td>
+                    <td>{{ blog.date.strftime('%d %b %Y') }}</td>
+                    <td>
+                        <button class="btn btn-warning btn-sm me-1" data-bs-target="#editBlog{{ blog.id }}"
+                            data-bs-toggle="modal">
+                            <i class="bi bi-pencil-square"></i>
+                        </button>
+                        <form method="POST" action="{{ url_for('delete_blog', id=blog.id) }}" class="d-inline">
+                            <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                            <button class="btn btn-danger btn-sm" onclick="return confirm('Delete this blog?')">
+                                <i class="bi bi-trash"></i>
+                            </button>
+                        </form>
+                    </td>
+                </tr>
+
+                <!-- Edit modal -->
+                <div class="modal fade" id="editBlog{{ blog.id }}" tabindex="-1">
+                    <div class="modal-dialog modal-lg">
+                        <form method="POST" action="{{ url_for('edit_blog', id=blog.id) }}">
+                            {{ forms[blog.id].hidden_tag() }}
+                            <div class="modal-content">
+                                <div class="modal-header">
+                                    <h5 class="modal-title">Edit Blog</h5>
+                                    <button class="btn-close" data-bs-dismiss="modal"></button>
+                                </div>
+                                <div class="modal-body">
+                                    <div class="mb-3">
+                                        {{ forms[blog.id].title.label(class="form-label fw-semibold") }}
+                                        {{ forms[blog.id].title(class="form-control") }}
+                                    </div>
+                                    <div class="mb-3">
+                                        {{ forms[blog.id].content.label(class="form-label fw-semibold") }}
+                                        {{ forms[blog.id].content(class="form-control", rows=8) }}
+                                    </div>
+                                </div>
+                                <div class="modal-footer">
+                                    {{ forms[blog.id].submit(class="btn btn-primary") }}
+                                </div>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+    {% else %}
+    <p class="text-center text-muted">No blog posts yet.</p>
+    {% endif %}
+</div>
+
+<!-- Add modal -->
+<div class="modal fade" id="addBlogModal" tabindex="-1">
+    <div class="modal-dialog modal-lg">
+        <form method="POST" action="{{ url_for('add_blog') }}">
+            {{ add_form.hidden_tag() }}
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">Add New Blog</h5>
+                    <button class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <div class="mb-3">
+                        {{ add_form.title.label(class="form-label fw-semibold") }}
+                        {{ add_form.title(class="form-control") }}
+                    </div>
+                    <div class="mb-3">
+                        {{ add_form.content.label(class="form-label fw-semibold") }}
+                        {{ add_form.content(class="form-control", rows=8) }}
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    {{ add_form.submit(class="btn btn-success") }}
+                </div>
+            </div>
+        </form>
+    </div>
+</div>
+{% endblock %}

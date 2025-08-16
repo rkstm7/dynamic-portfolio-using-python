@@ -1,0 +1,154 @@
+{% extends "base.html" %}
+{% block title %}Manage Services{% endblock %}
+
+{% block content %}
+<div class="container py-5">
+
+    <!-- Page Header -->
+    <div class="row align-items-center mb-4">
+        <div class="col-md-12 text-center">
+            <h2 class="fw-bold text-primary">Manage Services</h2>
+        </div>
+        <div class="col-md-12 d-flex justify-content-between mt-3">
+            <!-- Back Button -->
+            <a href="{{ url_for('dashboard') }}" class="btn btn-outline-secondary mb-2">
+                <i class="bi bi-arrow-left-circle me-1"></i> Back
+            </a>
+
+            <!-- Add Service Button -->
+            <button class="btn btn-success mb-2" data-bs-toggle="modal" data-bs-target="#addServiceModal">
+                <i class="bi bi-plus-circle me-1"></i> Add Service
+            </button>
+        </div>
+
+    </div>
+
+    <!-- Services Table -->
+    <div class="card shadow border-0">
+        <div class="card-body">
+            <table class="table table-hover table-bordered align-middle">
+                <thead class="table-light">
+                    <tr class="text-center">
+                        <th style="width: 5%;">#</th>
+                        <th style="width: 10%;">Number</th>
+                        <th style="width: 15%;">Title</th>
+                        <th>Description</th>
+                        <th style="width: 10%;">Link</th>
+                        <th style="width: 15%;">Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for service in services %}
+                    <tr>
+                        <td class="text-center">{{ loop.index }}</td>
+                        <td class="text-center">{{ service.number }}</td>
+                        <td>{{ service.title }}</td>
+                        <td>{{ service.description }}</td>
+                        <td class="text-center">
+                            <a href="{{ service.link }}" target="_blank" class="text-primary">↗</a>
+                        </td>
+                        <td class="text-center">
+                            <button class="btn btn-warning btn-sm me-1" data-bs-toggle="modal"
+                                data-bs-target="#editServiceModal{{ service.id }}">
+                                <i class="bi bi-pencil-square"></i> Edit
+                            </button>
+                            <form method="POST" action="{{ url_for('delete_service', id=service.id) }}"
+                                class="d-inline">
+                                {{ form.csrf_token }}
+                                <button type="submit" class="btn btn-danger btn-sm"
+                                    onclick="return confirm('Delete this service?');">
+                                    <i class="bi bi-trash"></i> Delete
+                                </button>
+                            </form>
+                        </td>
+                    </tr>
+
+                    <!-- Edit Modal -->
+                    <div class="modal fade" id="editServiceModal{{ service.id }}" tabindex="-1">
+                        <div class="modal-dialog modal-lg">
+                            <div class="modal-content">
+                                <form method="POST" action="{{ url_for('edit_service', id=service.id) }}">
+                                    {{ form.csrf_token }}
+                                    <div class="modal-header bg-warning-subtle">
+                                        <h5 class="modal-title">Edit Service</h5>
+                                        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                                    </div>
+                                    <div class="modal-body">
+                                        <div class="row">
+                                            <div class="col-md-2 mb-3">
+                                                <label class="form-label">Number</label>
+                                                <input type="text" class="form-control" name="number"
+                                                    value="{{ service.number }}" required>
+                                            </div>
+                                            <div class="col-md-5 mb-3">
+                                                <label class="form-label">Title</label>
+                                                <input type="text" class="form-control" name="title"
+                                                    value="{{ service.title }}" required>
+                                            </div>
+                                            <div class="col-md-5 mb-3">
+                                                <label class="form-label">Link</label>
+                                                <input type="url" class="form-control" name="link"
+                                                    value="{{ service.link }}" required>
+                                            </div>
+                                            <div class="col-12 mb-3">
+                                                <label class="form-label">Description</label>
+                                                <textarea class="form-control" name="description" rows="3"
+                                                    required>{{ service.description }}</textarea>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="modal-footer">
+                                        <button type="submit" class="btn btn-primary">Update</button>
+                                        <button type="button" class="btn btn-secondary"
+                                            data-bs-dismiss="modal">Cancel</button>
+                                    </div>
+                                </form>
+                            </div>
+                        </div>
+                    </div>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+
+<!-- Add Modal -->
+<div class="modal fade" id="addServiceModal" tabindex="-1">
+    <div class="modal-dialog modal-lg">
+        <div class="modal-content">
+            <form method="POST" action="{{ url_for('add_service') }}">
+                {{ form.csrf_token }}
+                <div class="modal-header bg-success-subtle">
+                    <h5 class="modal-title">Add New Service</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <div class="row">
+                        <div class="col-md-2 mb-3">
+                            <label class="form-label">Number</label>
+                            <input type="text" class="form-control" name="number" required>
+                        </div>
+                        <div class="col-md-5 mb-3">
+                            <label class="form-label">Title</label>
+                            <input type="text" class="form-control" name="title" required>
+                        </div>
+                        <div class="col-md-5 mb-3">
+                            <label class="form-label">Link</label>
+                            <input type="url" class="form-control" name="link" required>
+                        </div>
+                        <div class="col-12 mb-3">
+                            <label class="form-label">Description</label>
+                            <textarea class="form-control" name="description" rows="3" required></textarea>
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="submit" class="btn btn-success">Add</button>
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+{% endblock %}

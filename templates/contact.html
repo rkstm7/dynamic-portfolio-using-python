@@ -1,0 +1,119 @@
+{% extends "base.html" %}
+{% block title %}Contact{% endblock %}
+
+{% block content %}
+<div class="container py-5">
+  <!-- Heading -->
+  <div class="row">
+    <div class="col text-center">
+      <h2 class="fw-bold text-primary mb-2">Support</h2>
+      <hr class="mx-auto" style="width: 100px; height: 3px; background-color: #0d6efd; border: none;">
+    </div>
+  </div>
+
+  <!-- Back Button -->
+  <div class="row mb-4">
+    <div class="col text-start">
+      <a href="{{ url_for('home') }}" class="btn btn-outline-secondary">
+        <i class="bi bi-arrow-left-circle me-1"></i> Back to Dashboard
+      </a>
+    </div>
+    <div class="row g-4 justify-content-center">
+
+      <!-- Left Column: Contact Form -->
+      <div class="col-lg-6">
+        <div class="card shadow-lg border-0 rounded-4 p-4 h-100">
+          <h2 class="text-center text-primary mb-4 fw-bold">Contact Me</h2>
+          <p class="text-center mb-4 text-muted">
+            I'd love to hear from you! Fill out the form below to get in touch.
+          </p>
+
+          <!-- Flash Messages -->
+          {% with messages = get_flashed_messages(with_categories=true) %}
+          {% if messages %}
+          {% for category, message in messages %}
+          <div class="alert alert-{{ category }} alert-dismissible fade show text-center" role="alert">
+            {{ message }}
+            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+          </div>
+          {% endfor %}
+          {% endif %}
+          {% endwith %}
+
+          <!-- Contact Form -->
+          <form method="POST" action="{{ url_for('contact') }}">
+            {{ form.hidden_tag() }}
+
+            <div class="mb-3">
+              <label for="name" class="form-label">Your Name</label>
+              <div class="input-group">
+                <span class="input-group-text"><i class="bi bi-person-fill"></i></span>
+                {{ form.name(class="form-control", placeholder="Enter your name") }}
+              </div>
+            </div>
+
+            <div class="mb-3">
+              <label for="email" class="form-label">Your Email</label>
+              <div class="input-group">
+                <span class="input-group-text"><i class="bi bi-envelope-fill"></i></span>
+                {{ form.email(class="form-control", placeholder="Enter your email") }}
+              </div>
+            </div>
+
+            <div class="mb-3">
+              <label for="subject" class="form-label">Subject</label>
+              <div class="input-group">
+                <span class="input-group-text"><i class="bi bi-pencil-fill"></i></span>
+                {{ form.subject(class="form-control", placeholder="Subject") }}
+              </div>
+            </div>
+
+            <div class="mb-3">
+              <label for="message" class="form-label">Message</label>
+              <div class="input-group">
+                <span class="input-group-text"><i class="bi bi-chat-dots-fill"></i></span>
+                {{ form.message(class="form-control", placeholder="Type your message here...", rows="4") }}
+              </div>
+            </div>
+
+            <div class="text-center mt-4">
+              {{ form.submit(class="btn btn-primary px-4 py-2") }}
+            </div>
+          </form>
+        </div>
+      </div>
+
+      <!-- Right Column: Contact Info -->
+      <div class="col-lg-5">
+        <div class="card shadow-lg border-0 rounded-4 p-4 h-100">
+          <h4 class="fw-bold text-primary mb-4 text-center">Get in Touch</h4>
+
+          <p class="mb-3">
+            <i class="bi bi-telephone-fill me-2 text-success"></i>
+            <strong>Phone:</strong> (+91) 9113134541
+          </p>
+          <p class="mb-3">
+            <i class="bi bi-envelope-fill me-2 text-danger"></i>
+            <strong>Email:</strong> <a href="mailto:rohitkumar.getme@gmail.com"
+              class="text-decoration-none">rohitkumar.getme@gmail.com</a>
+          </p>
+          <p class="mb-3">
+            <i class="bi bi-geo-alt-fill me-2 text-primary"></i>
+            <strong>Address:</strong><br>
+            Kale Niwas Building, First Floor,<br>
+            Katraj, Pune, Maharashtra - 411046
+          </p>
+
+          <!-- Embedded Google Map -->
+          <div class="ratio ratio-16x9 rounded-3 shadow-sm">
+            <iframe
+              src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d30278.968343409182!2d73.84208030386431!3d18.444163388589875!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3bc2eac101655f87%3A0xcc5b0a20d60c9ac8!2sKatraj%2C%20Pune%2C%20Maharashtra!5e0!3m2!1sen!2sin!4v1751354964833!5m2!1sen!2sin"
+              allowfullscreen loading="lazy" style="border:0;"></iframe>
+          </div>
+          <small class="text-muted d-block mt-2">Map auto-located to your address.</small>
+        </div>
+      </div>
+
+    </div>
+  </div>
+  {% endblock %}

@@ -1,0 +1,579 @@
+{% extends "base.html" %}
+{% block title %}Home{% endblock %}
+{% block content %}
+<div class="container mt-5 pt-5">
+  <div class="row align-items-center">
+    <!-- Left Section -->
+    <div class="col-md-6 mb-5">
+      <!-- Typing Role Animation -->
+      <div class="mb-3" style="min-height: 40px;">
+        <h2 class="fw-semibold mb-2" style="min-height: 1em;">
+          <span id="typewriter" class="text-success"
+            style="display: inline-block; min-width: 260px; font-family: 'Fira Mono', 'Consolas', monospace;"></span>
+        </h2>
+      </div>
+
+      <!-- Roles Data -->
+      <script id="roles-data" type="application/json">
+        {{ roles | tojson | safe }}
+      </script>
+
+      <script>
+        const rolesList = JSON.parse(document.getElementById("roles-data").textContent);
+        let roleIndex = 0, charIndex = 0, typing = true;
+
+        document.addEventListener("DOMContentLoaded", function () {
+          const typewriter = document.getElementById("typewriter");
+          if (typewriter && rolesList.length) {
+            const longest = rolesList.reduce((a, b) => a.length > b.length ? a : b, "");
+            typewriter.style.minWidth = (longest.length * 0.62) + "em";
+          }
+          typeWriter();
+        });
+
+        function typeWriter() {
+          const el = document.getElementById("typewriter");
+          if (!el) return;
+          if (typing) {
+            if (charIndex < rolesList[roleIndex].length) {
+              el.textContent += rolesList[roleIndex].charAt(charIndex++);
+              setTimeout(typeWriter, 140);
+            } else {
+              typing = false;
+              setTimeout(typeWriter, 1500);
+            }
+          } else {
+            if (charIndex > 0) {
+              el.textContent = rolesList[roleIndex].substring(0, --charIndex);
+              setTimeout(typeWriter, 70);
+            } else {
+              typing = true;
+              roleIndex = (roleIndex + 1) % rolesList.length;
+              setTimeout(typeWriter, 500);
+            }
+          }
+        }
+      </script>
+
+      <!-- Name -->
+      <h1 class="display-5 fw-bold text-primary mt-3">{{ name }}</h1>
+
+      <!-- Bio -->
+      <p class="lead mt-3 mb-4" style="text-align: justify; font-size: 1.3rem;">{{ bio }}</p>
+
+      <!-- Buttons -->
+      <div class="d-flex flex-wrap gap-3 mt-4">
+        <!-- Hire Me -->
+        <a href="{{ hire_me_link or '#' }}" class="btn btn-gradient-primary btn-lg px-5 py-2 fw-bold shadow" style="border-radius: 30px; background: linear-gradient(90deg, #e48c18 0%, #b4b4b4 100%);
+          color: #fff; border: none; letter-spacing: 1px;
+          box-shadow: 0 6px 24px rgba(228, 140, 24, 0.15);
+          transition: transform 0.2s, box-shadow 0.2s;"
+          onmouseover="this.style.transform='translateY(-3px) scale(1.06)'; this.style.boxShadow='0 8px 32px rgba(228,140,24,0.25)';"
+          onmouseout="this.style.transform='scale(1)'; this.style.boxShadow='0 6px 24px rgba(228,140,24,0.15)';">
+          <i class="fas fa-paper-plane me-2"></i>Hire Me
+        </a>
+
+        <!-- Resume -->
+        {% if resume_file %}
+        <a href="{{ url_for('static', filename='uploads/' ~ resume_file) }}" download
+          class="btn btn-gradient-primary btn-lg px-5 py-2 fw-bold shadow" style="border-radius: 30px; background: linear-gradient(90deg, #e48c18 0%, #b4b4b4 100%);
+          color: #fff; border: none; letter-spacing: 1px;
+          box-shadow: 0 6px 24px rgba(228, 140, 24, 0.15);
+          transition: transform 0.2s, box-shadow 0.2s;"
+          onmouseover="this.style.transform='translateY(-3px) scale(1.06)'; this.style.boxShadow='0 8px 32px rgba(228,140,24,0.25)';"
+          onmouseout="this.style.transform='scale(1)'; this.style.boxShadow='0 6px 24px rgba(228,140,24,0.15)';">
+          <i class="bi bi-file-earmark-arrow-down me-2"></i>Resume
+        </a>
+        {% endif %}
+      </div>
+
+      <!-- Social Links -->
+      <div class="mt-5 d-flex justify-content-start align-items-center flex-wrap gap-4">
+        {% if social_links.github %}
+        <a href="{{ social_links.github }}" target="_blank" class="social-icon-link"><i class="bi bi-github"></i></a>
+        {% endif %}
+        {% if social_links.linkedin %}
+        <a href="{{ social_links.linkedin }}" target="_blank" class="social-icon-link"><i
+            class="bi bi-linkedin"></i></a>
+        {% endif %}
+        {% if social_links.facebook %}
+        <a href="{{ social_links.facebook }}" target="_blank" class="social-icon-link"><i
+            class="bi bi-facebook"></i></a>
+        {% endif %}
+        {% if social_links.email %}
+        <a href="mailto:{{ social_links.email }}" class="social-icon-link"><i class="bi bi-envelope-fill"></i></a>
+        {% endif %}
+      </div>
+
+      <style>
+        .social-icon-link {
+          width: 48px;
+          height: 48px;
+          background: #e48c18;
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          border-radius: 50%;
+          box-shadow: 0 2px 8px rgba(228, 140, 24, 0.10);
+          transition: box-shadow 0.2s, transform 0.2s;
+          color: #fff;
+          font-size: 2rem;
+          text-decoration: none;
+        }
+
+        .social-icon-link:hover {
+          box-shadow: 0 4px 16px rgba(228, 140, 24, 0.18);
+          transform: translateY(-3px) scale(1.08);
+        }
+
+        .social-icon-link i {
+          color: #fff !important;
+        }
+      </style>
+    </div>
+
+    <!-- Right Section -->
+    <div class="col-md-6 d-flex flex-column align-items-center justify-content-start" style="margin-top: -20px;">
+      <!-- Profile Circle -->
+      <div class="runnic-circle-container d-flex align-items-center justify-content-center mb-4"
+        style="width: fit-content; height: fit-content;">
+        <div class="runnic-circle">
+          <img src="{{ url_for('static', filename='uploads/' ~ profile_image) }}" alt="Profile"
+            class="img-fluid rounded-circle"
+            style="width: 240px; height: 240px; object-fit: cover; object-position: top center;" />
+        </div>
+      </div>
+
+      <!-- Counters -->
+      <div class="w-100 mt-3">
+        <div class="d-flex flex-row justify-content-center gap-3 flex-wrap">
+          <!-- Experience -->
+          <div class="counter-box text-center px-3 py-2"
+            style="background: linear-gradient(135deg, #ffe29f 0%, #ffa99f 100%); min-width: 160px;">
+            <h2 class="counter mb-1" data-target="{{ experience_years or 0 }}" style="font-size: 1.5rem;">0
+            </h2>
+            <p class="m-0" style="font-size: 0.9rem;">Years Of Experience</p>
+          </div>
+
+          <!-- Projects -->
+          <div class="counter-box text-center px-3 py-2"
+            style="background: linear-gradient(135deg, #a1c4fd 0%, #c2e9fb 100%); min-width: 160px;">
+            <h2 class="counter mb-1" data-target="{{ projects_completed or 0 }}" style="font-size: 1.5rem;">
+              0</h2>
+            <p class="m-0" style="font-size: 0.9rem;">Projects Completed</p>
+          </div>
+
+          <!-- Technologies -->
+          <div class="counter-box text-center px-3 py-2"
+            style="background: linear-gradient(135deg, #fbc2eb 0%, #a6c1ee 100%); min-width: 160px;">
+            <h2 class="counter mb-1" data-target="{{ technologies_mastered or 0 }}" style="font-size: 1.5rem;">0</h2>
+            <p class="m-0" style="font-size: 0.9rem;">Technologies Mastered</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="container py-5">
+      <h2 class="text-center fw-bold text-primary mb-5">My Albums</h2>
+
+      {% if albums %}
+      {% for album in albums %}
+      <div class="mb-5">
+
+        <!-- Bootstrap Carousel -->
+        <div id="albumCarousel{{ loop.index }}" class="carousel slide" data-bs-ride="carousel" data-bs-interval="2000"
+          data-bs-pause="hover">
+          <div class="carousel-inner">
+            {% for image in album.image_list %}
+            <div class="carousel-item {% if loop.first %}active{% endif %}">
+              <img src="{{ url_for('static', filename='uploads/' + image) }}"
+                class="d-block w-100 rounded shadow-sm album-image" alt="Album Image">
+            </div>
+            {% endfor %}
+          </div>
+
+          <!-- Controls -->
+          <button class="carousel-control-prev" type="button" data-bs-target="#albumCarousel{{ loop.index }}"
+            data-bs-slide="prev">
+            <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+            <span class="visually-hidden">Previous</span>
+          </button>
+          <button class="carousel-control-next" type="button" data-bs-target="#albumCarousel{{ loop.index }}"
+            data-bs-slide="next">
+            <span class="carousel-control-next-icon" aria-hidden="true"></span>
+            <span class="visually-hidden">Next</span>
+          </button>
+
+          <!-- Thumbnail Indicators -->
+          <div class="mt-3 d-flex justify-content-center flex-wrap gap-2">
+            {% for image in album.image_list %}
+            <img src="{{ url_for('static', filename='uploads/' + image) }}"
+              data-bs-target="#albumCarousel{{ loop.index }}" data-bs-slide-to="{{ loop.index0 }}"
+              class="img-thumbnail thumbnail-indicator {% if loop.first %}active-thumbnail{% endif %}"
+              style="width: 80px; height: 60px; object-fit: cover; cursor: pointer;">
+            {% endfor %}
+          </div>
+        </div>
+
+        <!-- Album Info -->
+        <div class="text-center mt-3">
+          <h4 class="fw-bold text-dark">{{ album.header }}</h4>
+          <p class="text-muted">{{ album.subheader }}</p>
+        </div>
+
+        <hr class="my-5">
+      </div>
+      {% endfor %}
+      {% else %}
+      <p class="text-center text-muted">No albums to display.</p>
+      {% endif %}
+    </div>
+
+    <!-- CSS -->
+    <style>
+      .album-image {
+        height: 400px;
+        object-fit: cover;
+      }
+
+      @media (max-width: 768px) {
+        .album-image {
+          height: 220px;
+        }
+      }
+
+      .thumbnail-indicator {
+        opacity: 0.6;
+        border: 2px solid transparent;
+        transition: 0.3s;
+      }
+
+      .thumbnail-indicator:hover,
+      .thumbnail-indicator.active-thumbnail {
+        opacity: 1;
+        border-color: #0d6efd;
+      }
+    </style>
+
+
+
+
+    <!-- Purpose Section -->
+    <div class="container py-5">
+      <h2 class="text-center fw-bold text-primary mb-5">
+        {{ purpose.heading }}
+      </h2>
+
+      <div class="row g-4 justify-content-center text-center">
+
+        <!-- Card Template -->
+        {% set items = [
+        ('Inspire', purpose.image_inspire),
+        ('Lead', purpose.image_lead),
+        ('Impact', purpose.image_impact)
+        ] %}
+
+        {% for label, image in items %}
+        <div class="col-12 col-md-6 col-lg-4 d-flex">
+          <div class="card shadow-sm border-0 w-100">
+            <div class="image-wrapper">
+              <img src="{{ url_for('static', filename='uploads/' + image) }}" alt="{{ label }}"
+                class="img-fluid rounded-top">
+            </div>
+            <div class="card-body">
+              <h5 class="card-title fw-semibold text-muted">{{ label }}</h5>
+            </div>
+          </div>
+        </div>
+        {% endfor %}
+
+      </div>
+    </div>
+
+    <!-- Custom CSS -->
+    <style>
+      .image-wrapper {
+        width: 100%;
+        aspect-ratio: 4 / 3;
+        overflow: hidden;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background-color: #f8f9fa;
+        border-top-left-radius: 0.5rem;
+        border-top-right-radius: 0.5rem;
+      }
+
+      .image-wrapper img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        transition: transform 0.3s ease;
+      }
+
+      .image-wrapper:hover img {
+        transform: scale(1.05);
+      }
+
+      .card-title {
+        margin-top: 0.5rem;
+        font-size: 1.2rem;
+        letter-spacing: 1px;
+      }
+
+      @media (max-width: 768px) {
+        .card-title {
+          font-size: 1rem;
+        }
+      }
+    </style>
+
+    <!-- Mentorship Call Section -->
+    <div class="container py-5">
+      <div class="row align-items-center g-5 flex-md-row-reverse">
+
+        <!-- Text Content -->
+        <div class="col-md-6">
+          <h2 class="fw-bold text-primary mb-3 display-5">1-on-1<br>Mentorship Call</h2>
+          <p class="lead text-muted mb-4">Get mentorship to achieve <span class="fw-semibold text-dark">peak
+              performance</span> in:</p>
+
+          <ul class="list-group list-group-flush mb-4">
+            <li class="list-group-item ps-0 border-0">
+              <i class="bi bi-check-circle-fill text-success me-2"></i> <strong>Career</strong>
+            </li>
+            <li class="list-group-item ps-0 border-0">
+              <i class="bi bi-check-circle-fill text-success me-2"></i> <strong>Business</strong>
+            </li>
+            <li class="list-group-item ps-0 border-0">
+              <i class="bi bi-check-circle-fill text-success me-2"></i> <strong>Health</strong>
+            </li>
+            <li class="list-group-item ps-0 border-0">
+              <i class="bi bi-check-circle-fill text-success me-2"></i> <strong>Life</strong>
+            </li>
+          </ul>
+
+          <a href="/contact" class="btn btn-primary btn-lg px-4 shadow-sm">
+            Yes, Book My Mentorship Call
+          </a>
+        </div>
+
+        <!-- Image Content -->
+        <div class="col-md-6 text-center">
+          <img src="{{ url_for('static', filename='images/mentorship.png') }}" alt="Mentorship"
+            class="img-fluid shadow-lg rounded-3 img-zoom" style="max-height: 300px;">
+        </div>
+
+      </div>
+    </div>
+
+    <!-- Optional CSS animation (zoom effect on image hover) -->
+    <style>
+      .img-zoom {
+        transition: transform 0.3s ease-in-out;
+      }
+
+      .img-zoom:hover {
+        transform: scale(1.05);
+      }
+    </style>
+
+
+
+    <!-- Buy This Portfolio Website -->
+    <div class="container my-5">
+      <div class="p-5 rounded-4 shadow text-center bg-dark text-white">
+        <h2 class="fw-bold mb-3">Buy This Portfolio Website</h2>
+        <p class="lead mb-4">
+          Get the complete source code, admin panel, MySQL integration, setup instructions, and module-wise
+          documentation.
+        </p>
+        <h4 class="mb-4 text-warning">Price: ₹2100/- (One-time)</h4>
+
+        <div class="d-flex flex-wrap justify-content-center gap-3">
+          <!-- Razorpay -->
+          <form action="/pay-razorpay" method="POST">
+            <button class="btn btn-light btn-lg px-4 shadow">
+              <i class="bi bi-currency-rupee me-1"></i> Pay via Razorpay
+            </button>
+          </form>
+
+          <!-- PayPal -->
+          <a href="https://paypal.me/yourpaypalid/27" target="_blank" class="btn btn-info btn-lg px-4">
+            <i class="bi bi-paypal me-1"></i> Pay via PayPal
+          </a>
+
+          <!-- UPI QR (PhonePe, GPay, PayTM) -->
+          <button class="btn btn-success btn-lg px-4" data-bs-toggle="modal" data-bs-target="#upiModal">
+            <i class="bi bi-phone me-1"></i> Pay via UPI Apps
+          </button>
+
+          <!-- Google Form Manual -->
+          <a href="https://docs.google.com/forms/d/e/1FAIpQLSeNFzyee6MHT5-i36bdO6xT_BG5gVi5JGav_N-vULn0_TBMnA/viewform?usp=header"
+            class="btn btn-outline-light btn-lg px-4" target="_blank">
+            <i class="bi bi-google"></i> Manual UPI Confirmation
+          </a>
+        </div>
+
+        <p class="mt-4 small text-muted">After payment, you'll receive access via email or WhatsApp within 1
+          hour.</p>
+      </div>
+    </div>
+
+    <!-- UPI Modal -->
+    <div class="modal fade" id="upiModal" tabindex="-1">
+      <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content text-center p-4">
+          <h5 class="mb-3">Scan & Pay via UPI</h5>
+          <img src="{{ url_for('static', filename='images/upi.png') }}" alt="UPI QR" class="img-fluid rounded"
+            style="max-width: 300px; margin-bottom: 10px;">
+          <p class="mb-2"><strong>UPI ID:</strong> 9113134541@ybl</p>
+          <p class="text-muted small">Use any UPI app (PhonePe, Google Pay, PayTM) and submit transaction ID
+            <a href="https://forms.gle/yourformlink" target="_blank">here</a>.
+          </p>
+          <button class="btn btn-secondary mt-2" data-bs-dismiss="modal">Close</button>
+        </div>
+      </div>
+    </div>
+    <style>
+      .runnic-circle-container {
+        position: relative;
+      }
+
+      .runnic-circle {
+        position: relative;
+        width: 250px;
+        height: 250px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+
+      .runnic-circle::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        border-radius: 50%;
+        border: 8px solid transparent;
+        border-top: 8px solid #e48c18;
+        border-right: 8px solid #b4b4b4;
+        border-bottom: 8px solid #ffe0e9;
+        border-left: 8px solid #a1c4fd;
+        animation: runnic-spin 2.2s linear infinite;
+        z-index: 1;
+      }
+
+      .runnic-circle img {
+        position: relative;
+        z-index: 2;
+        box-shadow: 0 4px 24px rgba(228, 140, 24, 0.13);
+      }
+
+      @keyframes runnic-spin {
+        0% {
+          transform: rotate(0deg);
+        }
+
+        100% {
+          transform: rotate(360deg);
+        }
+      }
+
+      .counter-box {
+        min-width: 180px;
+        max-width: 220px;
+        padding: 1.5rem;
+        border-radius: 1.5rem;
+        text-align: center;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+      }
+
+      .counter-box h2 {
+        font-size: 2.75rem;
+        color: #333;
+        margin-bottom: 0.5rem;
+      }
+
+      .counter-box p {
+        font-weight: 600;
+        color: #555;
+      }
+    </style>
+
+    <!-- Counter Script -->
+    <script>
+      const counters = document.querySelectorAll('.counter');
+      counters.forEach(counter => {
+        const updateCount = () => {
+          const target = +counter.getAttribute('data-target');
+          const count = +counter.innerText;
+          const speed = 200;
+          const increment = target / speed;
+          if (count < target) {
+            counter.innerText = Math.ceil(count + increment);
+            setTimeout(updateCount, 30);
+          } else {
+            counter.innerText = target;
+          }
+        };
+        const observer = new IntersectionObserver(entries => {
+          entries.forEach(entry => {
+            if (entry.isIntersecting) {
+              updateCount();
+              observer.unobserve(counter);
+            }
+          });
+        }, { threshold: 1.0 });
+        observer.observe(counter);
+      });
+    </script>
+  </div>
+</div>
+</div>
+
+<!-- Sticky Bottom Section -->
+<div class="bg-dark text-light py-3 mt-auto">
+  <div class="container text-center">
+
+    <!-- Logo (larger) -->
+    <img src="{{ url_for('static', filename='images/header-logo.png') }}" alt="Logo" height="80" class="mb-2">
+
+    <!-- Heading -->
+    <p class="mb-2 fw-semibold">Get to know <span class="text-info">Rohit Kumar</span> better:</p>
+
+    <!-- Social Icons (no underline, smaller spacing) -->
+    <div class="mb-2">
+      <a href="https://instagram.com/your_username" target="_blank" class="text-light mx-2 fs-5 text-decoration-none">
+        <i class="bi bi-instagram"></i>
+      </a>
+      <a href="mailto:your_email@gmail.com" class="text-light mx-2 fs-5 text-decoration-none">
+        <i class="bi bi-envelope-fill"></i>
+      </a>
+      <a href="https://linkedin.com/in/your_username" target="_blank" class="text-light mx-2 fs-5 text-decoration-none">
+        <i class="bi bi-linkedin"></i>
+      </a>
+      <a href="https://twitter.com/your_username" target="_blank" class="text-light mx-2 fs-5 text-decoration-none">
+        <i class="bi bi-twitter"></i>
+      </a>
+      <a href="https://youtube.com/@your_channel" target="_blank" class="text-light mx-2 fs-5 text-decoration-none">
+        <i class="bi bi-youtube"></i>
+      </a>
+      <a href="https://t.me/your_channel" target="_blank" class="text-light mx-2 fs-5 text-decoration-none">
+        <i class="bi bi-telegram"></i>
+      </a>
+    </div>
+
+    <!-- Legal Links -->
+    <div class="small">
+      <a href="/terms" class="text-decoration-none text-secondary me-3">Terms of Service</a>
+      <a href="/privacy" class="text-decoration-none text-secondary">Privacy Policy</a>
+    </div>
+
+  </div>
+</div>
+
+
+{% endblock %}

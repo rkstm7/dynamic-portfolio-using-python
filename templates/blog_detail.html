@@ -1,0 +1,88 @@
+{% extends "base.html" %}
+{% block title %}{{ blog.title }}{% endblock %}
+
+{% block content %}
+<!-- AOS & Custom Styling -->
+<link href="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.css" rel="stylesheet" />
+
+<style>
+    .blog-title {
+        font-weight: 700;
+        color: #0d6efd;
+    }
+
+    .blog-date {
+        font-size: 0.95rem;
+        color: #6c757d;
+    }
+
+    .blog-card {
+        background: #fff;
+        border-radius: 1rem;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+        padding: 2rem;
+    }
+
+    .blog-content {
+        font-size: 1.1rem;
+        color: #2d3a4b;
+        line-height: 1.8;
+    }
+
+    .blog-content h2,
+    .blog-content h3 {
+        color: #0d6efd;
+        margin-top: 2rem;
+        font-weight: 600;
+    }
+
+    .blog-content ul {
+        padding-left: 1.2rem;
+        list-style-type: disc;
+    }
+
+    .btn-back {
+        font-size: 0.9rem;
+        border-radius: 50px;
+    }
+
+    @media (max-width: 576px) {
+        .blog-card {
+            padding: 1.5rem;
+        }
+    }
+</style>
+
+<div class="container py-5">
+
+    <!-- Back Button -->
+    <div class="mb-4" data-aos="fade-right">
+        <a href="{{ url_for('blog') }}" class="btn btn-outline-secondary btn-back">
+            <i class="bi bi-arrow-left-circle me-1"></i> Back to Blogs
+        </a>
+    </div>
+
+    <!-- Blog Post -->
+    <div class="blog-card" data-aos="fade-up" data-aos-delay="100">
+        <h1 class="blog-title mb-3" data-aos="fade-down">{{ blog.title }}</h1>
+
+        <p class="blog-date mb-4" data-aos="fade-left" data-aos-delay="150">
+            <i class="bi bi-calendar-event me-2"></i>
+            {{ blog.date.strftime('%d %B %Y') }}
+        </p>
+
+        <hr class="mb-4">
+
+        <!-- Blog Main Content -->
+        <div class="blog-content" data-aos="fade-up" data-aos-delay="200">
+            {{ blog.content | safe }}
+        </div>
+    </div>
+</div>
+
+<!-- AOS Script -->
+<script src="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.js"></script>
+<script>
+    AOS.init();
+</script>
+{% endblock %}
